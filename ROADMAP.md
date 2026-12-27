@@ -654,3 +654,12 @@ Satu PO 2025 yang teksnya terbaca langsung juga berhasil diekstrak: PO0125-212 S
 OCR batch berhenti karena batas waktu eksekusi. Invoice lain dan PO scan yang tersisa belum dinyatakan terbaca. Status antrean hanya diperbarui pada dokumen yang nominalnya dapat dibaca dan diperiksa; tidak ada nominal yang diisi dari perkiraan. Tidak ada bukti transfer/rekening koran/kuitansi pembayaran baru ditemukan.
 
 **Langkah lanjut:** selesaikan pembacaan invoice tahap 3/4 dan PO scan kandidat 2025; kemudian cocokkan semua faktur pajak Bakrie terhadap invoice/PO dan angka PPN keluaran pada SPT bulanan. Prioritaskan perbedaan masa, faktur bertanda tangan 2026, dan dokumen dengan referensi PO tidak konsisten.
+
+
+### Kemajuan ekstraksi PO Bakrie — 28 Desember 2026
+
+Pemeriksaan OCR lokal terhadap scan PO berhasil membaca isi nominal dari 7 dokumen: PO/0525/049 (21 Mei 2025), PO/0725/154 (16 Juli 2025), PO/0925/076 (22 September 2025), PO/1125/148 (27 November 2025), PO/1225/223 (23 Desember 2025), PO/0225/124 (20 Februari 2025), dan PO/1224/096 (24 Desember 2024). Nominal dan catatan anomali dimasukkan ke MONETARY_DOCUMENT_QUEUE_2025.csv. Hasil OCR harus tetap dianggap transkripsi awal sampai gambar asli diperiksa manusia.
+
+Anomali yang ditandai: (1) PO/0925/076 baris kuantitas x harga satuan terbaca Rp78.000.000 sedangkan subtotal tercetak Rp75.000.000; (2) PO/1225/223 OCR membaca PPN Rp2.952.900, tetapi subtotal Rp21.390.000 dan grand total Rp23.742.900 menghasilkan selisih Rp2.352.900; (3) PO/1224/096 subtotal, PPN tercetak, dan grand total memiliki selisih Rp5.000. PO/0525/049 nilai PPN diperiksa secara aritmetis dari subtotal dan grand total; faktur pajak pasangannya mencatat PPN Rp951.775.
+
+Status ekstraksi Bakrie kini: 12/12 faktur pajak terbaca teks; PO nominal terbaca pada 7 dokumen (dari 14 PDF), masih ada 7 PO yang belum diekstrak; invoice tetap belum dinyatakan tervalidasi dalam sesi ini. OCR scan masih perlu verifikasi visual. Tidak ada angka dari OCR yang dipakai untuk menyatakan pembayaran lunas. Tidak ada branch baru, deployment, atau layanan OCR berbayar.
