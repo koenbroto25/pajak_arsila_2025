@@ -230,3 +230,32 @@ Pemeriksaan ulang teks hasil ekstraksi lokal atas seluruh 12 PDF SPT juga memast
 Tree GitHub pada HEAD `072b9b588dd1fe6bac2a9b2188471e60b6c37db7` diperiksa ulang secara rekursif dan tidak terpotong. Repo memuat dokumen moneter untuk tiga kelompok lawan transaksi: Bakrie Metal Industries, SAMI, dan Korindo. Kandidat transaksi 2025 yang sudah terdaftar di `MONETARY_DOCUMENT_QUEUE_2025.csv` tetap harus diekstrak dari isi biner; nama file saja belum cukup untuk menetapkan tanggal, nominal, atau masa pajak. Beberapa dokumen SAMI/Korindo 2026 dan dokumen 2024 tetap dipisahkan dari cakupan utama 2025 kecuali terbukti sebagai bukti lintas-periode.
 
 **Status:** pemeriksaan kerangka kerja dan teks SPT selesai; pemeriksaan isi invoice/faktur pajak/PO serta bukti kas-bank masih terblokir. Tidak ada angka transaksi moneter yang ditambahkan dari nama file atau template.
+
+
+## 18. Pemeriksaan arsip ZIP Bakrie — PO, invoice, dan faktur pajak (27 Desember 2026)
+
+Pengguna menyerahkan tiga arsip ZIP dari folder Bakrie: `PO.zip`, `INVOICE.zip`, dan `FAKTUR PAJAK.zip`. Arsip berhasil dibuka lokal tanpa layanan OCR berbayar. Isi arsip:
+- PO: 15 entri file (14 PDF dan direktori).
+- Invoice: 9 entri file (8 PDF dan direktori).
+- Faktur pajak: 15 entri file (14 PDF dan direktori).
+
+### Faktur pajak yang berhasil diekstrak
+
+Dua belas PDF faktur pajak memiliki teks yang dapat diekstrak. Register rinci dibuat pada `BAKRIE_FAKTUR_PAJAK_REGISTER.csv`, termasuk NSFP, tanggal tanda tangan elektronik, harga jual, DPP, PPN, dan catatan periode.
+
+Temuan utama:
+- Delapan faktur menunjukkan tanggal tanda tangan elektronik pada 2025.
+- Empat faktur menunjukkan tanggal tanda tangan elektronik 26–27 Januari 2026, walaupun nama file/referensi PO menunjukkan transaksi 2025. Keempatnya ditandai lintas tahun dan tidak otomatis dimasukkan ke angka 2025.
+- Satu faktur mengacu PO bertanggal 24 Desember 2024, tetapi tanda tangan elektronik faktur tercetak 15 Juli 2025; periode transaksi perlu diklarifikasi.
+- Satu faktur transportasi Rp8.000.000 dicatat sebagai jasa transportasi terpisah, bukan digabung diam-diam dengan penjualan solar.
+- Angka yang diekstrak adalah nilai yang tercetak pada faktur; validitas, tanggal penyerahan, masa pajak, pembatalan/penggantian, dan pencocokan ke SPT masih perlu diperiksa.
+
+### Batas pemeriksaan PO dan invoice
+
+Sebagian besar PDF PO dan invoice berupa pindai/gambar. Ekstraksi teks langsung tidak menghasilkan teks yang cukup. OCR lokal telah dicoba tetapi tidak selesai dalam batas waktu eksekusi; karena itu **belum ada nominal PO/invoice yang dinyatakan terverifikasi**. Tidak ada nilai yang disimpulkan dari nama file. Dokumen tersebut tetap masuk antrean pemeriksaan isi.
+
+### Status pembayaran
+
+Ketiga ZIP yang diserahkan berisi PO, invoice, dan faktur pajak. Tidak ada bukti transfer/rekening koran/kuitansi pembayaran yang teridentifikasi dari tiga arsip ini. Status pembayaran transaksi Bakrie tetap belum terbukti; invoice dan faktur pajak bukan bukti pelunasan.
+
+**Status:** ekstraksi faktur pajak Bakrie sebagian selesai; pemeriksaan PO/invoice, pencocokan transaksi, rekonsiliasi SPT, dan bukti kas/bank masih terbuka.
