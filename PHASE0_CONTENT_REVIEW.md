@@ -90,3 +90,48 @@ Konsekuensi:
 - Tidak digunakan OCR berbayar, layanan berbayar, atau metode yang menimbulkan biaya.
 
 Langkah teknis berikutnya adalah memperoleh salinan biner dokumen moneter dari sumber repo ke lingkungan pemeriksaan dengan cara yang tersedia dan tanpa biaya; setelah itu ekstraksi dilakukan per file, bukan berdasarkan nama file. Jika akses biner tetap tidak tersedia, blocker harus dicatat dan pekerjaan tidak boleh digantikan dengan perkiraan nominal.
+
+
+## 9. Verifikasi ulang angka SPT dan koreksi definisi kolom register
+
+Pada pemeriksaan ulang terhadap teks hasil ekstraksi lokal seluruh 12 PDF, ditemukan kelemahan pada versi awal `SPT_REGISTER_2025.csv`: kolom bernama `dpp_penyerahan_ppn` sebelumnya diisi dengan angka kolom pertama pada formulir (Harga Jual/Ekspor/DPP), padahal untuk beberapa masa formulir juga menampilkan DPP Nilai Lain/DPP pada kolom kedua. Contohnya April 2025: Harga Jual Rp66.000.000, DPP Rp60.500.000, dan PPN keluaran Rp7.260.000. Register telah dikoreksi agar Harga Jual dan DPP menjadi dua kolom terpisah.
+
+### Angka yang dibaca dari tabel penyerahan pada halaman 1
+
+| Masa | Harga Jual/Penyerahan (Rp) | DPP yang ditampilkan (Rp) | PPN Keluaran (Rp) |
+|---|---:|---:|---:|
+| Januari | 62.000.000 | 56.833.333 | 6.820.000 |
+| Februari | 109.469.440 | 100.346.986 | 12.041.638 |
+| Maret | 86.364.060 | 79.167.055 | 9.500.047 |
+| April | 66.000.000 | 60.500.000 | 7.260.000 |
+| Mei | 0 | 0 | 0 |
+| Juni | 0 | 0 | 0 |
+| Juli | 0 | 0 | 0 |
+| Agustus | 0 | 0 | 0 |
+| September | 181.587.500 | 166.455.208 | 19.974.625 |
+| Oktober | 268.800.000 | 246.400.000 | 29.568.000 |
+| November | 0 | 0 | 0 |
+| Desember | 19.800.000 | 18.150.000 | 2.178.000 |
+
+Angka di atas adalah angka formulir yang terbaca, bukan rekonsiliasi dengan invoice atau pembukuan. Jumlah nilai Harga Jual/Penyerahan pada 12 SPT adalah Rp794.021.000; jumlah kolom DPP yang ditampilkan adalah Rp727.852.582; jumlah PPN keluaran yang tercantum adalah Rp87.342.310. Jumlah-jumlah ini hanya agregat aritmetis dari angka bulanan SPT, bukan kesimpulan omzet final atau pajak kas tahunan.
+
+### Angka masukan dan saldo
+
+- PPN masukan yang dapat diperhitungkan: Januari Rp1.331.000; Februari Rp2.098.800; Maret–April Rp0; Mei–Agustus masing-masing Rp286.000; September Rp2.070.750; Oktober–Desember Rp0.
+- Pada September, angka Rp2.070.750 termasuk kompensasi kelebihan PPN masukan Rp286.000 sebagaimana tercantum di SPT.
+- Mei–Agustus masing-masing menunjukkan posisi lebih bayar Rp286.000. Saldo-saldo tersebut tidak dijumlahkan sebagai empat kredit yang terpisah untuk kesimpulan tahunan; alur kompensasinya harus ditelusuri.
+- Januari dan Februari bertanda PEMBETULAN. Status dan angka tersebut tetap harus diperlakukan sebagai angka pada dokumen pembetulan yang tersedia, bukan digabung dengan versi SPT lain yang belum ditemukan.
+- Semua kolom pembayaran tetap tidak dibuktikan oleh SPT.
+
+### Output diperbarui
+
+`SPT_REGISTER_2025.csv` telah diperbarui dengan kolom:
+- `harga_jual_penyerahan_rp`
+- `dpp_penyerahan_rp`
+- `ppn_keluaran_rp`
+- `ppn_masukan_dapat_diperhitungkan_rp`
+- `kompensasi_kelebihan_ppn_masukan_rp`
+- `ppn_disetor_dimuka_rp`
+- `ppn_kurang_lebih_bayar_rp`
+
+Ini merupakan koreksi definisi kolom untuk mencegah angka Harga Jual dibaca keliru sebagai DPP. Pemeriksaan silang ke invoice/faktur pajak belum dilakukan.
