@@ -310,3 +310,17 @@ Kedua nominal invoice tersebut sama dengan faktur pajak terkait pada register. I
 OCR dilakukan lokal tanpa layanan berbayar. Hasil OCR adalah alat bantu dan tidak menggantikan inspeksi visual. Nomor PO tahap 3 masih ambigu antara PO/0852/052 dan PO/0825/052. Dokumen DRAFT dipisahkan dari PO final. Tidak ditemukan bukti pembayaran dari dokumen PO/invoice ini.
 
 Status kerja invoice Bakrie: 5/8 PDF berhasil diekstrak lokal (tiga invoice gas dan dua invoice solar); sisa dokumen perlu pemeriksaan, termasuk pemisahan dokumen 2026. Status seluruh PO belum lulus verifikasi isi dan matching, sehingga angka PO tidak boleh dijumlahkan sebagai pembelian terealisasi.
+
+
+## 19. Aturan PO Bakrie berstatus DRAFT — konfirmasi pemilik dokumen
+
+Pemilik dokumen mengonfirmasi bahwa Bakrie kadang menerbitkan PO berstatus DRAFT tanpa menyusulkan PO asli. Oleh karena itu, PO DRAFT tetap diperlakukan sebagai PO/rujukan pesanan sepanjang tidak ditemukan PO lain dengan isi/transaksi yang sama sebagai pengganti.
+
+Penerapan:
+- Jangan menolak atau mengeluarkan PO hanya karena label DRAFT.
+- Lakukan pencarian dokumen dengan isi/transaksi sama untuk mendeteksi duplikasi atau penggantian.
+- Bila isi sama, tautkan sebagai satu transaksi pesanan dan jangan menggandakan nominal.
+- Bila isi berbeda, catat selisih dan jangan menyatakan duplikat tanpa dasar.
+- Tetap pisahkan fungsi PO dari invoice, bukti penyerahan, dan bukti pembayaran.
+
+Implikasi untuk PO/0725/015 tanggal 03-07-2025: status DRAFT tidak lagi dianggap blocker validitas PO rujukan. PO tersebut tetap masuk register sebagai PO rujukan sementara; pencocokan isi dengan PO/0825/052 dan dokumen transaksi terkait masih harus dilakukan.
