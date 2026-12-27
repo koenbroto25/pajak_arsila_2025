@@ -283,3 +283,10 @@ Ketiga subtotal dan PPN cocok secara nominal dengan faktur pajak terkait pada re
 Satu PO 2025 yang dapat dibaca langsung: PO/0125/212 tanggal 24 Januari 2025 untuk solar, subtotal Rp112.000.000, PPN Rp12.320.000, total Rp124.320.000. Nilai cocok dengan faktur pajak PO0125212. PO adalah dokumen pesanan, bukan bukti invoice final atau pembayaran. Dua PO lain yang teksnya terbaca langsung berasal dari 2024 dan tidak masuk periode utama.
 
 Hasil ini telah dicatat di MONETARY_DOCUMENT_QUEUE_2025.csv. OCR batch dihentikan karena batas waktu; invoice dan PO scan lainnya masih belum terverifikasi. Belum ada bukti transfer/rekening koran/kuitansi pembayaran dari arsip Bakrie. Tahap berikutnya adalah menyelesaikan scan tersisa dan matching faktur–invoice–PO–SPT per masa, terutama dokumen dengan tanggal lintas tahun.
+
+
+### Kemajuan ekstraksi PO Bakrie — 28 Desember 2026
+
+OCR lokal pada gambar scan berhasil membaca 7 PO: PO/0525/049, PO/0725/154, PO/0925/076, PO/1125/148, PO/1225/223, PO/0225/124, dan PO/1224/096. Nilai yang terbaca dicatat di antrean moneter. Ini adalah transkripsi OCR, bukan verifikasi final terhadap dokumen asli.
+
+Tiga anomali perlu pemeriksaan visual: PO/0925/076 memiliki perbedaan subtotal dengan baris perkalian; PO/1225/223 memiliki pembacaan PPN OCR yang tidak konsisten dengan grand total; PO/1224/096 memiliki selisih Rp5.000 antara subtotal + PPN dan grand total. PO tahun 2024 tetap dipisahkan dari transaksi 2025. Dari 14 PO, 7 belum diekstrak; invoice belum terverifikasi. Tidak ada bukti pembayaran yang diperoleh dari PO.
