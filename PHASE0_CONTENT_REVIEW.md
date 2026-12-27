@@ -266,3 +266,20 @@ Ketiga ZIP yang diserahkan berisi PO, invoice, dan faktur pajak. Tidak ada bukti
 Daftar isi ketiga ZIP diperiksa ulang satu per satu. Jumlah PDF aktual adalah PO 14, invoice 8, dan faktur pajak 12. Catatan sebelumnya yang menyebut 14 PDF faktur pajak keliru karena entri direktori ikut dihitung. Semua 12 PDF faktur pajak berhasil diekstrak teksnya. Pada PO, 3/14 PDF menghasilkan teks langsung yang dapat dibaca dan 11/14 tidak; pada invoice, 0/8 menghasilkan teks langsung yang dapat dibaca. Percobaan OCR lokal belum selesai dalam batas waktu eksekusi sehingga nominal PO/invoice tetap BELUM TERVERIFIKASI.
 
 Faktur pajak dalam arsip ini adalah faktur pajak keluaran PT Arsila kepada Bakrie, sehingga diperlakukan sebagai kandidat bukti penjualan dan PPN keluaran, bukan pembelian PT Arsila. Tidak ada bukti pembayaran bank/kas dalam ketiga ZIP tersebut. Jumlah nominal faktur tidak boleh dianggap sebagai omzet 2025 final sebelum matching ke invoice, tanggal penyerahan, status faktur, dan SPT.
+
+
+## 19. Ekstraksi lanjutan invoice dan PO Bakrie — 28 Desember 2026
+
+OCR lokal dan inspeksi visual berhasil membaca tiga invoice kandidat transaksi 2025. Nilai yang tampak pada dokumen:
+
+| Invoice | Tanggal tercetak | PO pada isi | Subtotal Rp | PPN Rp | Total Rp |
+|---|---|---|---:|---:|---:|
+| Gas PO0525049 | 22-05-2025 | PO/0525/049; uraian menyebut 20-05-2025 | 8.652.500 | 951.775 | 9.604.275 |
+| Gas CO2 (nama file PO0725015) | 06-08-2025 | PO/0725/154 tanggal 30-07-2025 | 31.587.500 | 3.474.625 | 35.062.125 |
+| Gas PO0925078 | 22-09-2025 | PO/0925/078 | 22.770.000 | 2.504.700 | 25.274.700 |
+
+Ketiga subtotal dan PPN cocok secara nominal dengan faktur pajak terkait pada register faktur. Matching ini masih sebatas nominal; belum membuktikan pembayaran dan belum menyelesaikan penentuan masa pajak. Perbedaan tanggal invoice 22 Mei versus uraian 20 Mei dan mismatch nama file invoice CO2 versus PO yang tertulis di isi dokumen dicatat sebagai anomali yang perlu ditelusuri.
+
+Satu PO 2025 yang dapat dibaca langsung: PO/0125/212 tanggal 24 Januari 2025 untuk solar, subtotal Rp112.000.000, PPN Rp12.320.000, total Rp124.320.000. Nilai cocok dengan faktur pajak PO0125212. PO adalah dokumen pesanan, bukan bukti invoice final atau pembayaran. Dua PO lain yang teksnya terbaca langsung berasal dari 2024 dan tidak masuk periode utama.
+
+Hasil ini telah dicatat di MONETARY_DOCUMENT_QUEUE_2025.csv. OCR batch dihentikan karena batas waktu; invoice dan PO scan lainnya masih belum terverifikasi. Belum ada bukti transfer/rekening koran/kuitansi pembayaran dari arsip Bakrie. Tahap berikutnya adalah menyelesaikan scan tersisa dan matching faktur–invoice–PO–SPT per masa, terutama dokumen dengan tanggal lintas tahun.
