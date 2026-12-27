@@ -1,12 +1,21 @@
 # ROADMAP — REKONSTRUKSI PAJAK & KEUANGAN PT ARSILA MAJU SEJAHTERA 2025
 
+# **TUJUAN UTAMA PEKERJAAN INI ADALAH MEMBUAT LAPORAN PAJAK TAHUN 2025 SESUAI DENGAN DATA PAJAK 2025 YANG TERSIMPAN DI REPOSITORY.**
+
+# **FOKUS UTAMA: MENYUSUN FILE EXCEL LAPORAN PAJAK 2025.**
+
+> **KRITERIA KECUKUPAN:** JIKA ANGKA DALAM LAPORAN PAJAK SUDAH SESUAI DENGAN NILAI PADA INVOICE ATAU PO YANG MENJADI RUJUKANNYA, KESESUAIAN TERSEBUT SUDAH CUKUP UNTUK KEBUTUHAN LAPORAN INI. CATAT SUMBER REFERENSINYA; JANGAN MEMBUAT PEKERJAAN TAMBAHAN YANG TIDAK DIPERLUKAN UNTUK MENYUSUN EXCEL LAPORAN.
+
+> **BATAS FOKUS:** JANGAN MENGALIHKAN PEKERJAAN KE SURAT JALAN, VOLUME, LITER, TONASE, LOGISTIK, REKONSTRUKSI KAS/BANK, ATAU AUDIT KEPATUHAN MENYELURUH. Gunakan informasi tersebut hanya jika secara langsung diperlukan untuk menjelaskan angka pajak yang tidak cocok. Jangan menahan penyusunan Excel hanya karena bukti yang bukan kebutuhan laporan belum tersedia.
+
+
 > **Dokumen kendali utama (single source of truth) untuk pekerjaan rekonstruksi.**  
 > Semua analisis, ekstraksi, rekonsiliasi, dan keputusan fase harus mengikuti dokumen ini. Perubahan ruang lingkup atau metode wajib dicatat di bagian *Change Log*.
 
 - **Repository:** `koenbroto25/pajak_arsila_2025`
 - **Branch kerja:** `main`
 - **Periode utama:** 1 Januari–31 Desember 2025
-- **Tujuan:** merekonstruksi data transaksi bernilai rupiah dan menyiapkan dasar laporan pajak/keuangan yang dapat ditelusuri ke bukti sumber.
+- **Tujuan:** membuat laporan pajak tahun 2025 berdasarkan data pajak 2025 di repository, dengan hasil utama berupa workbook Excel laporan pajak.
 - **Status awal dokumen:** BASELINE — pekerjaan rekonstruksi belum dinyatakan selesai.
 - **Snapshot inventaris Fase 0:** Git tree SHA `d4c34654ed1cd403dded4a0b34ac17ac16a7bd6e` (89 blob terinventarisasi; snapshot sebelum penambahan SOURCE_INVENTORY.csv).
 
@@ -14,15 +23,19 @@
 
 ## 1. Mandat dan batas ruang lingkup
 
-### 1.1 Tujuan utama
+### 1.1 Tujuan utama — WAJIB MENJADI ARAH SELURUH PEKERJAAN
 
-Membangun rekonstruksi 2025 yang:
-1. Menginventarisasi seluruh dokumen sumber yang relevan di repository.
-2. Mengekstrak nilai transaksi secara akurat: DPP, PPN, total tagihan, potongan, uang muka, pembayaran, dan nilai lain yang benar-benar tercantum.
-3. Menghubungkan PO, invoice, faktur pajak, bukti pembayaran, dan SPT tanpa menganggap dokumen yang berbeda sebagai bukti yang setara.
-4. Merekompilasi transaksi per bulan dan per jenis pajak.
-5. Menjelaskan selisih, dokumen yang belum ada, dan hal yang belum dapat dibuktikan.
-6. Menghasilkan workbook rekonstruksi dan paket ringkasan yang bisa diperiksa manusia/akuntan/petugas pajak.
+**Membuat laporan pajak PT Arsila Maju Sejahtera untuk Tahun Pajak 2025 sesuai data pajak 2025 yang tersimpan di repository. Output utama dan prioritas pekerjaan adalah satu workbook Excel laporan pajak 2025 yang terisi, rapi, dan dapat diperiksa.**
+
+Aturan kerja:
+1. Gunakan data SPT 2025 sebagai kerangka laporan per masa/bulan dan jenis pajak.
+2. Isi serta cocokkan angka pajak dengan dokumen moneter yang tersedia di repo, terutama faktur pajak, invoice, dan PO.
+3. Jika angka pada laporan pajak sudah sesuai dengan invoice atau PO yang menjadi referensinya, tandai **SESUAI** dan lanjutkan. Tidak perlu memperluas pemeriksaan ke surat jalan atau bukti operasional lain.
+4. Jika belum cocok, catat angka laporan, angka dokumen pembanding, selisih, referensi file, dan status **PERLU CEK**. Jangan mengarang angka.
+5. Pisahkan dokumen 2024, 2025, dan 2026 agar tidak salah masuk masa pajak.
+6. Prioritaskan penyelesaian workbook Excel; narasi audit, pencarian bukti tambahan, dan pemeriksaan lain hanya dilakukan jika dibutuhkan untuk menyelesaikan angka laporan.
+
+**Ukuran keberhasilan:** workbook Excel laporan pajak 2025 tersusun untuk 12 masa, angka-angka sumber tercatat, status cocok/tidak cocok terlihat, dan seluruh angka dapat ditelusuri ke file sumber di repository.
 
 ### 1.2 Yang menjadi prioritas
 
@@ -861,3 +874,7 @@ Status tiga faktur bertanda tangan Januari 2026 juga tidak boleh ditentukan hany
 - Berikutnya: peroleh/inspeksi scan Surat Jalan 000083; cari breakdown harga/tagihan parsial PO/0925/078; identifikasi transaksi lain pembentuk DPP Oktober Rp246.400.000; periksa BPE dan NTPN/bukti setor; selesaikan anomali tanggal surat jalan No. 000092 pada PO/1125/148.
 
 Pekerjaan dilakukan dengan membaca main; tidak ada branch baru, deployment, OCR berbayar, atau biaya tambahan.
+
+## Penegasan mandat dan prioritas — 2026-12-28
+
+Atas arahan pemilik pekerjaan, tujuan final ditegaskan: **membuat laporan pajak Tahun Pajak 2025 sesuai data pajak 2025 yang ada di repository; fokus utama adalah workbook Excel laporan.** Bila angka laporan pajak sesuai dengan invoice atau PO rujukan, status cukup dicatat SE SUAI dan pekerjaan berlanjut. Tidak perlu audit surat jalan/logistik atau pembuktian operasional lain untuk transaksi yang nominalnya sudah cocok. Jika ada selisih, catat secara transparan dan telusuri hanya seperlunya untuk menyelesaikan angka Excel. Seluruh fase dan prioritas lama yang bertentangan dengan mandat ini harus mengikuti penegasan ini.
