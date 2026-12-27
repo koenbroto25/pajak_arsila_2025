@@ -235,9 +235,9 @@ Tree GitHub pada HEAD `072b9b588dd1fe6bac2a9b2188471e60b6c37db7` diperiksa ulang
 ## 18. Pemeriksaan arsip ZIP Bakrie — PO, invoice, dan faktur pajak (27 Desember 2026)
 
 Pengguna menyerahkan tiga arsip ZIP dari folder Bakrie: `PO.zip`, `INVOICE.zip`, dan `FAKTUR PAJAK.zip`. Arsip berhasil dibuka lokal tanpa layanan OCR berbayar. Isi arsip:
-- PO: 15 entri file (14 PDF dan direktori).
-- Invoice: 9 entri file (8 PDF dan direktori).
-- Faktur pajak: 15 entri file (14 PDF dan direktori).
+- PO: 14 PDF.
+- Invoice: 8 PDF.
+- Faktur pajak: 12 PDF.
 
 ### Faktur pajak yang berhasil diekstrak
 
@@ -259,3 +259,10 @@ Sebagian besar PDF PO dan invoice berupa pindai/gambar. Ekstraksi teks langsung 
 Ketiga ZIP yang diserahkan berisi PO, invoice, dan faktur pajak. Tidak ada bukti transfer/rekening koran/kuitansi pembayaran yang teridentifikasi dari tiga arsip ini. Status pembayaran transaksi Bakrie tetap belum terbukti; invoice dan faktur pajak bukan bukti pelunasan.
 
 **Status:** ekstraksi faktur pajak Bakrie sebagian selesai; pemeriksaan PO/invoice, pencocokan transaksi, rekonsiliasi SPT, dan bukti kas/bank masih terbuka.
+
+
+### Koreksi hitungan arsip dan status ekstraksi — 28 Desember 2026
+
+Daftar isi ketiga ZIP diperiksa ulang satu per satu. Jumlah PDF aktual adalah PO 14, invoice 8, dan faktur pajak 12. Catatan sebelumnya yang menyebut 14 PDF faktur pajak keliru karena entri direktori ikut dihitung. Semua 12 PDF faktur pajak berhasil diekstrak teksnya. Pada PO, 3/14 PDF menghasilkan teks langsung yang dapat dibaca dan 11/14 tidak; pada invoice, 0/8 menghasilkan teks langsung yang dapat dibaca. Percobaan OCR lokal belum selesai dalam batas waktu eksekusi sehingga nominal PO/invoice tetap BELUM TERVERIFIKASI.
+
+Faktur pajak dalam arsip ini adalah faktur pajak keluaran PT Arsila kepada Bakrie, sehingga diperlakukan sebagai kandidat bukti penjualan dan PPN keluaran, bukan pembelian PT Arsila. Tidak ada bukti pembayaran bank/kas dalam ketiga ZIP tersebut. Jumlah nominal faktur tidak boleh dianggap sebagai omzet 2025 final sebelum matching ke invoice, tanggal penyerahan, status faktur, dan SPT.
