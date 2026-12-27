@@ -1,0 +1,498 @@
+# ROADMAP — REKONSTRUKSI PAJAK & KEUANGAN PT ARSILA MAJU SEJAHTERA 2025
+
+> **Dokumen kendali utama (single source of truth) untuk pekerjaan rekonstruksi.**  
+> Semua analisis, ekstraksi, rekonsiliasi, dan keputusan fase harus mengikuti dokumen ini. Perubahan ruang lingkup atau metode wajib dicatat di bagian *Change Log*.
+
+- **Repository:** `koenbroto25/pajak_arsila_2025`
+- **Branch kerja:** `main`
+- **Periode utama:** 1 Januari–31 Desember 2025
+- **Tujuan:** merekonstruksi data transaksi bernilai rupiah dan menyiapkan dasar laporan pajak/keuangan yang dapat ditelusuri ke bukti sumber.
+- **Status awal dokumen:** BASELINE — pekerjaan rekonstruksi belum dinyatakan selesai.
+- **Snapshot inventaris awal:** Git tree SHA `f5de3a553c0170f003fe511f5fc9e8041dd82294` (harus diverifikasi ulang sebelum fase eksekusi).
+
+---
+
+## 1. Mandat dan batas ruang lingkup
+
+### 1.1 Tujuan utama
+
+Membangun rekonstruksi 2025 yang:
+1. Menginventarisasi seluruh dokumen sumber yang relevan di repository.
+2. Mengekstrak nilai transaksi secara akurat: DPP, PPN, total tagihan, potongan, uang muka, pembayaran, dan nilai lain yang benar-benar tercantum.
+3. Menghubungkan PO, invoice, faktur pajak, bukti pembayaran, dan SPT tanpa menganggap dokumen yang berbeda sebagai bukti yang setara.
+4. Merekompilasi transaksi per bulan dan per jenis pajak.
+5. Menjelaskan selisih, dokumen yang belum ada, dan hal yang belum dapat dibuktikan.
+6. Menghasilkan workbook rekonstruksi dan paket ringkasan yang bisa diperiksa manusia/akuntan/petugas pajak.
+
+### 1.2 Yang menjadi prioritas
+
+- Nilai rupiah pada PO, invoice, faktur pajak, kuitansi, bukti transfer, rekening koran, bukti potong, dan dokumen pajak lain.
+- Tanggal dokumen, tanggal transaksi/penyerahan bila tersedia, masa pajak, tanggal pembayaran, dan identitas lawan transaksi.
+- Rekonsiliasi penjualan, pembelian/beban, aset/uang muka, PPN, PPh, kas/bank, serta SPT.
+- Pemisahan transaksi yang terjadi pada 2025 dari dokumen 2024 dan 2026.
+
+### 1.3 Bukan fokus utama
+
+- Pencocokan surat jalan, volume, liter, tonase, atau jumlah barang sebagai proyek tersendiri.
+- Rekonstruksi operasional logistik.
+- Membuat bukti transaksi baru atau mengubah dokumen sumber.
+- Mengisi nilai yang hilang dengan perkiraan agar tabel terlihat lengkap.
+
+Data kuantitas hanya boleh dipakai sebagai konteks atau pemeriksaan silang bila membantu menguji kewajaran nilai rupiah. Jangan menghabiskan fase kerja untuk mengejar surat jalan jika tidak berdampak langsung pada rekonstruksi nominal atau kewajiban pajak.
+
+---
+
+## 2. Aturan kerja wajib — anti-halusinasi
+
+Aturan ini berlaku untuk semua fase dan semua orang/agen yang mengerjakan.
+
+1. **Tidak ada angka tanpa sumber.** Setiap nominal harus memiliki referensi file, halaman/lembar, dan lokasi/kolom sumber.
+2. **Jangan menyimpulkan pembayaran dari status administratif.** Tulisan “LUNAS” pada spreadsheet, PO, atau catatan internal bukan bukti arus kas. Pembayaran baru berstatus terbukti jika didukung bukti transfer, rekening koran, kuitansi yang dapat diverifikasi, atau bukti setara.
+3. **PO bukan invoice dan bukan bukti pembayaran.** PO menunjukkan pesanan/komitmen; invoice menunjukkan penagihan; faktur pajak menunjukkan data perpajakan; bukti bank/kas menunjukkan pembayaran.
+4. **Faktur pajak bukan bukti pembayaran.** Faktur pajak menjadi bukti data PPN sesuai isi dan validitasnya, bukan bukti uang telah diterima/dibayar.
+5. **SPT bukan bukti setor.** Angka kurang bayar pada SPT tidak boleh dianggap sudah dibayar tanpa NTPN/bukti penerimaan negara atau bukti pembayaran yang sesuai.
+6. **Jangan menggandakan transaksi.** Invoice dan faktur pajak yang merujuk transaksi sama adalah dua bukti atas transaksi yang sama, bukan dua transaksi terpisah.
+7. **Jangan mencampur tahun.** Dokumen 2024/2026 dapat menjadi konteks atau bukti lintas-periode, tetapi tidak otomatis masuk total transaksi 2025. Catat alasan perlakuannya.
+8. **Jangan menebak tanggal atau masa pajak.** Jika tanggal dokumen, tanggal transaksi, atau masa pajak tidak jelas, tandai untuk verifikasi.
+9. **Jangan mengubah dokumen asli.** Simpan file sumber apa adanya. Koreksi hasil ekstraksi dilakukan di register dengan catatan, bukan dengan mengedit bukti.
+10. **Pisahkan fakta, inferensi, dan pertanyaan.** Semua hasil diberi label: TERBUKTI, HASIL HITUNG, INFERENSI, atau BELUM DIKETAHUI.
+11. **Tidak ada aturan pajak yang diasumsikan berlaku tanpa verifikasi.** Ketentuan tarif, objek, fasilitas, pengkreditan, saat terutang, dan perlakuan pajak harus diperiksa berdasarkan ketentuan yang berlaku untuk masa terkait.
+12. **Tidak mengklaim selesai karena file berhasil dibaca.** Fase hanya lulus setelah kriteria penerimaan dipenuhi dan hasilnya dapat ditelusuri.
+
+Jika dua dokumen bertentangan, jangan memilih salah satunya diam-diam. Catat keduanya, tampilkan selisih, dan buat item klarifikasi.
+
+---
+
+## 3. Hierarki bukti dan makna dokumen
+
+| Jenis sumber | Kegunaan utama | Tidak boleh dianggap sebagai |
+|---|---|---|
+| PO/kontrak/pesanan | Nilai pesanan, syarat, pihak, tanggal, termin | Tagihan final atau pembayaran |
+| Invoice/tagihan | Nilai yang ditagihkan, tanggal, rincian | Bukti pembayaran |
+| Faktur pajak | Nomor/tanggal faktur, identitas, DPP, PPN, kode transaksi | Bukti pembayaran |
+| Bukti transfer/rekening koran | Arus kas aktual, tanggal, rekening, penerima | Otomatis beban pajak atau biaya deductible |
+| Kuitansi/tanda terima | Bukti penerimaan/pembayaran sesuai validitasnya | Bukti bank jika tidak ada dukungan |
+| Bukti potong/setor/NTPN | Pemotongan atau pembayaran pajak sesuai dokumen | Bukti untuk masa/jenis pajak lain |
+| SPT masa/tahunan | Angka yang dilaporkan dan status pelaporan | Bukti bahwa pajak telah dibayar |
+| Spreadsheet internal | Indeks, catatan, status, referensi dokumen | Bukti primer jika tidak didukung dokumen |
+| Surat jalan/dokumen kuantitas | Konteks penyerahan dan pemeriksaan silang | Fokus rekonstruksi nominal |
+
+**Prinsip:** dokumen yang berbeda dapat saling mendukung, tetapi tidak saling menggantikan. Tingkat kepercayaan ditentukan oleh isi, keaslian/validitas, keterkaitan transaksi, dan kelengkapan bukti.
+
+---
+
+## 4. Inventaris sumber awal yang diketahui
+
+Inventaris ini berasal dari snapshot repository yang tercatat pada saat dokumen dibuat. Fase 0 wajib memeriksa ulang isi `main`; jangan menganggap daftar ini selalu mutakhir.
+
+| Area/folder | Isi yang telah teridentifikasi | Perlakuan awal |
+|---|---|---|
+| `SPT ARSILA/` | 12 PDF SPT bulanan Jan–Des 2025 | Sumber utama untuk register SPT masa; verifikasi halaman dan seluruh angka |
+| `BAKRIE_METAL_INDUTRIES/INVOICE/` | Invoice PDF, termasuk beberapa transaksi 2025 dan dokumen 2026 | Ekstrak nominal dan tanggal; pisahkan tahun |
+| `BAKRIE_METAL_INDUTRIES/FAKTUR PAJAK/` | Faktur pajak PDF untuk sejumlah transaksi | Cocokkan ke invoice/PO dan masa pajak |
+| `BAKRIE_METAL_INDUTRIES/PO/` | PO PDF, beberapa tanggal 2024–2026 | Ekstrak nilai pesanan dan syarat; jangan masukkan otomatis sebagai realisasi |
+| `Data Surat Jalan PT Bakrie Metal Industries.xlsx` | Spreadsheet 16 sheet; memuat PO, tanggal, barang, jumlah, referensi faktur, dan keterangan bayar | Hanya indeks/konteks; bukan ledger rupiah. Kolom yang telah diperiksa tidak menyediakan nilai rupiah |
+| `PT SAMI-.../PT SAMI/` | Invoice, faktur pajak, PO, NPWP, dan dokumen lain; sebagian 2025 dan sebagian 2026 | Ekstrak dokumen moneter; pisahkan tahun dan jenis bukti |
+| `SAMI/` | Invoice XLSX 19/22 Des 2025, invoice dan faktur 2026, PO Des 2025/Feb 2026 | Prioritaskan dua invoice Des 2025 dan PO Des 2025; jangan campur dokumen 2026 |
+| `korindo/` | Invoice, faktur pajak, PO, penawaran, NPWP, XLSX; beberapa 2025 dan banyak dokumen 2026 | Identifikasi transaksi yang benar-benar berada pada periode 2025; dokumen 2026 hanya konteks |
+
+### Catatan yang sudah diketahui — bukan kesimpulan final
+
+- Repository pada snapshot awal berisi 88 blob: 70 PDF, 13 spreadsheet, dan 1 image; inventaris harus dihitung ulang karena repository dapat berubah.
+- Folder SPT berisi 12 file PDF untuk Januari–Desember 2025.
+- Spreadsheet Bakrie yang diperiksa bukan buku nominal rupiah. Jangan menggunakannya sebagai dasar total belanja.
+- Label “LUNAS” di spreadsheet tidak membuktikan pembayaran aktual.
+- Sebagian dokumen bernama 2026 dan sebagian bertanggal 2024. Keduanya harus dikarantina dari total periode 2025 sampai relevansinya dibuktikan.
+- Ekstraksi otomatis berbasis layanan berbayar pernah gagal karena pembatasan billing. **Jangan mengaktifkan layanan berbayar, menambahkan kartu, atau menimbulkan biaya tanpa persetujuan eksplisit.** Gunakan cara lokal/gratis yang tersedia dan lakukan pemeriksaan manual untuk angka penting.
+
+---
+
+## 5. Alur fase dan gerbang penerimaan
+
+Urutan fase tidak boleh dilompati. Pekerjaan paralel diperbolehkan hanya jika dependensinya jelas; hasil tetap masuk ke register bersama dan tidak boleh saling menduplikasi.
+
+### FASE 0 — Baseline repository dan tata kelola data
+
+**Tujuan:** memastikan sumber yang benar-benar tersedia dan mengunci daftar dokumen.
+
+**Pekerjaan**
+- [ ] Periksa branch `main`, commit HEAD, dan tree terbaru.
+- [ ] Inventarisasi semua file berdasarkan path, ekstensi, ukuran, dan SHA.
+- [ ] Kelompokkan dokumen: SPT, invoice, faktur pajak, PO/kontrak, bukti bayar, bukti potong/setor, bank/kas, spreadsheet indeks, identitas lawan transaksi.
+- [ ] Tandai dokumen 2024, 2025, dan 2026 secara terpisah.
+- [ ] Catat file duplikat, versi revisi, file sementara, dan file yang tidak dapat dibuka.
+- [ ] Buat daftar sumber utama dan daftar sumber yang perlu pemeriksaan visual.
+
+**Output wajib**
+- `SOURCE_INVENTORY.csv` atau sheet inventaris setara.
+- Daftar file yang dapat dibaca/tidak dapat dibaca.
+- Snapshot commit/tree SHA dan tanggal pemeriksaan.
+
+**Gerbang lulus**
+- Seluruh file di `main` tercatat atau setiap pengecualian dijelaskan.
+- Tidak ada klaim bahwa dokumen tertentu tersedia jika belum diverifikasi.
+
+**Status awal:** NOT STARTED / perlu baseline ulang.
+
+### FASE 1 — Ekstraksi SPT Masa 2025
+
+**Tujuan:** membangun register angka yang benar-benar dilaporkan dalam 12 SPT masa.
+
+**Pekerjaan**
+- [ ] Baca seluruh halaman setiap PDF SPT, bukan hanya halaman pertama atau hasil regex mentah.
+- [ ] Catat masa pajak, tanggal pelaporan, status normal/pembetulan, nomor bukti penerimaan bila ada.
+- [ ] Catat nilai PPN keluaran, PPN masukan, kompensasi, kurang bayar/lebih bayar, dan angka relevan lain persis sesuai label formulir.
+- [ ] Catat status pembayaran hanya jika bukti setor/NTPN ditemukan.
+- [ ] Verifikasi silang hasil ekstraksi dengan tampilan PDF untuk angka yang ambigu.
+- [ ] Simpan referensi file dan nomor halaman untuk setiap angka.
+
+**Output wajib**
+- Register 12 masa SPT 2025.
+- Ringkasan per bulan dan total tahun.
+- Daftar SPT yang belum terbaca/angka ambigu.
+- Daftar pembayaran pajak yang belum terbukti.
+
+**Gerbang lulus**
+- 12 dari 12 masa memiliki status: terbaca lengkap, terbaca sebagian, atau tidak terbaca — tidak boleh ada bulan yang diam-diam kosong.
+- Setiap nominal memiliki halaman sumber.
+- Angka kurang/lebih bayar tidak diberi status lunas tanpa bukti pembayaran.
+
+**Status awal:** IN PROGRESS — 12 file telah teridentifikasi; ekstraksi dan verifikasi seluruh field belum dinyatakan selesai.
+
+### FASE 2 — Ekstraksi transaksi penjualan dan pendapatan
+
+**Tujuan:** mengidentifikasi seluruh pendapatan 2025 berdasarkan bukti moneter.
+
+**Pekerjaan**
+- [ ] Telusuri invoice penjualan dan dokumen pendukung dari seluruh pelanggan.
+- [ ] Ekstrak nomor invoice, pelanggan, tanggal invoice, tanggal transaksi/penyerahan bila tercantum, DPP, PPN, total, potongan, dan termin.
+- [ ] Hubungkan faktur pajak ke invoice yang sesuai.
+- [ ] Pisahkan invoice 2024/2026 dan transaksi lintas tahun.
+- [ ] Tandai invoice tanpa faktur pajak, faktur tanpa invoice yang ditemukan, duplikasi, pembatalan, retur, atau koreksi.
+- [ ] Cocokkan ke bukti penerimaan uang jika tersedia; jangan menyamakan nilai invoice dengan kas diterima.
+
+**Output wajib**
+- `Sales Register` dengan satu baris per transaksi/invoice.
+- `Output Tax Invoice Register`.
+- Daftar penerimaan kas/bank yang telah dicocokkan.
+- Daftar selisih dan dokumen hilang.
+
+**Gerbang lulus**
+- Semua dokumen penjualan yang teridentifikasi sudah diberi hasil: masuk periode 2025, lintas periode, di luar periode, duplikat, atau perlu klarifikasi.
+- Setiap transaksi memiliki sumber dan status bukti.
+- Total penjualan tidak diklaim final jika cakupan sumber belum lengkap.
+
+**Status awal:** NOT STARTED.
+
+### FASE 3 — Ekstraksi pembelian dan pengeluaran
+
+**Tujuan:** merekonstruksi pengeluaran perusahaan berdasarkan nominal dan klasifikasi yang dapat dipertanggungjawabkan.
+
+**Pekerjaan**
+- [ ] Ekstrak semua invoice pemasok 2025.
+- [ ] Ekstrak PO terkait sebagai pembanding nilai pesanan, bukan sebagai bukti realisasi.
+- [ ] Ekstrak faktur pajak masukan dan cocokkan dengan invoice pemasok.
+- [ ] Catat DPP, PPN, total tagihan, potongan, uang muka, termin, dan tanggal.
+- [ ] Klasifikasikan sementara: beban operasional, persediaan, aset tetap, uang muka, deposit/jaminan, biaya dibayar di muka, atau belum dapat diklasifikasikan.
+- [ ] Jangan menganggap semua pembayaran sebagai beban; jangan menganggap semua PPN masukan otomatis dapat dikreditkan.
+- [ ] Tandai pembelian yang invoice/faktur pajak/bukti pembayarannya tidak lengkap.
+
+**Output wajib**
+- `Purchase Register`.
+- `Input Tax Invoice Register`.
+- `PO Register`.
+- Daftar pembelian dan pengeluaran yang belum terklasifikasi.
+- Daftar bukti yang belum ditemukan.
+
+**Gerbang lulus**
+- Setiap nominal pembelian terhubung ke file dan halaman/lembar.
+- PO, invoice, faktur pajak, dan pembayaran dibedakan.
+- Pengeluaran yang belum jelas klasifikasinya tidak dipaksakan menjadi beban.
+
+**Status awal:** NOT STARTED.
+
+### FASE 4 — Rekonstruksi pembayaran, kas, dan bank
+
+**Tujuan:** memisahkan tagihan, kewajiban, dan arus kas aktual.
+
+**Pekerjaan**
+- [ ] Inventarisasi rekening koran, bukti transfer, kuitansi, bukti penerimaan, dan bukti kas yang tersedia.
+- [ ] Ekstrak tanggal, nominal, rekening/pihak, referensi, dan uraian transaksi.
+- [ ] Cocokkan pembayaran dengan invoice/PO secara satu-ke-satu atau satu-ke-banyak dengan alasan yang terdokumentasi.
+- [ ] Identifikasi pembayaran parsial, pembayaran gabungan, uang muka, pelunasan, refund, biaya bank, dan transaksi yang belum teridentifikasi.
+- [ ] Catat tanggal invoice berbeda dari tanggal pembayaran.
+- [ ] Status “LUNAS” dari spreadsheet hanya menjadi petunjuk untuk dicari bukti lanjut.
+
+**Output wajib**
+- `Payment Register`.
+- `Bank & Cash Register`.
+- Daftar invoice belum dibayar/terbayar sebagian/tidak dapat dicocokkan.
+- Daftar arus kas tanpa dokumen pendukung yang cukup.
+
+**Gerbang lulus**
+- Tidak ada pembayaran yang dinyatakan terbukti hanya dari label internal.
+- Seluruh transaksi bank yang tersedia sudah diklasifikasikan atau ditandai belum teridentifikasi.
+
+**Status awal:** NOT STARTED — bukti pembayaran/bank harus diverifikasi dari inventaris.
+
+### FASE 5 — Rekonsiliasi pajak per masa
+
+**Tujuan:** membandingkan transaksi hasil rekonstruksi dengan angka yang dilaporkan pada SPT.
+
+**Pekerjaan**
+- [ ] Rekonsiliasi PPN keluaran terhadap register penjualan dan faktur pajak keluaran.
+- [ ] Rekonsiliasi PPN masukan terhadap faktur pajak masukan dan status kelayakan pengkreditan yang perlu diverifikasi.
+- [ ] Rekonsiliasi kompensasi lebih bayar antar masa sesuai SPT dan bukti yang tersedia.
+- [ ] Rekonsiliasi kurang/lebih bayar dengan bukti pembayaran atau kompensasi.
+- [ ] Identifikasi transaksi beda masa, faktur pengganti, pembatalan, retur, dan koreksi.
+- [ ] Buat daftar isu PPh (misalnya bukti potong, setor, dan kewajiban terkait) hanya berdasarkan dokumen yang ditemukan; jangan menyatakan jenis PPh atau kewajiban final sebelum dasar transaksinya diperiksa.
+- [ ] Tandai selisih yang belum dapat dijelaskan dan buat pertanyaan klarifikasi.
+
+**Output wajib**
+- `Tax Reconciliation` per masa pajak.
+- `PPN Bridge`: transaksi → faktur pajak → SPT → pembayaran/kompensasi.
+- `PPh Register` sesuai bukti yang ditemukan.
+- Daftar selisih beserta nominal dan penyebab yang diketahui/tidak diketahui.
+
+**Gerbang lulus**
+- Setiap masa memiliki status rekonsiliasi.
+- Selisih tidak dihapus dengan penyesuaian tanpa bukti.
+- Status pelaporan dan status pembayaran dipisahkan.
+
+**Status awal:** BLOCKED BY PHASES 1–4.
+
+### FASE 6 — Rekonstruksi laporan keuangan pendukung
+
+**Tujuan:** menyusun gambaran pendapatan, biaya, aset, kewajiban, piutang, utang, dan kas berdasarkan bukti yang cukup.
+
+**Pekerjaan**
+- [ ] Susun daftar transaksi yang dapat diklasifikasikan.
+- [ ] Pisahkan beban, aset, uang muka, deposit/jaminan, utang, piutang, dan transaksi pemilik.
+- [ ] Rekonsiliasi saldo awal/akhir hanya jika bukti saldo tersedia.
+- [ ] Tandai akun yang belum memiliki saldo awal atau dokumen pendukung.
+- [ ] Susun laporan laba rugi dan posisi keuangan sebagai draft dengan batasan yang eksplisit.
+- [ ] Jangan membuat saldo pembuka, saldo bank, atau nilai penyusutan tanpa sumber/asumsi yang disetujui dan dicatat.
+
+**Output wajib**
+- Draft laporan laba rugi.
+- Draft posisi keuangan/neraca bila data saldo memadai.
+- Daftar akun dan saldo yang belum dapat diverifikasi.
+- Catatan asumsi dan keterbatasan.
+
+**Gerbang lulus**
+- Semua angka laporan dapat ditelusuri ke register.
+- Laporan diberi label DRAFT jika saldo awal/akhir atau cakupan transaksi belum lengkap.
+- Tidak ada angka plug/balancing figure tanpa dasar yang diungkapkan.
+
+**Status awal:** BLOCKED BY PHASES 2–4.
+
+### FASE 7 — Analisis gap, keputusan, dan paket final
+
+**Tujuan:** menutup pekerjaan dengan daftar fakta, selisih, dan pertanyaan yang transparan.
+
+**Pekerjaan**
+- [ ] Jalankan pemeriksaan duplikasi, tanggal, nomor dokumen, DPP/PPN/total, dan konsistensi antar-register.
+- [ ] Buat daftar dokumen hilang per transaksi dan dampaknya.
+- [ ] Pisahkan gap yang dapat ditutup dari arsip yang ada dengan gap yang memerlukan konfirmasi perusahaan/bank/vendor/pelanggan.
+- [ ] Buat daftar keputusan perlakuan pajak yang perlu ditinjau akuntan/konsultan pajak.
+- [ ] Siapkan ringkasan eksekutif, workbook, indeks bukti, dan daftar pertanyaan klarifikasi.
+- [ ] Minta review manusia yang berwenang sebelum pelaporan atau pembetulan SPT.
+
+**Output wajib**
+- Workbook rekonstruksi final/draft sesuai tingkat bukti.
+- Ringkasan temuan dan rekonsiliasi.
+- Evidence Gap Register.
+- Daftar keputusan dan pertanyaan untuk reviewer.
+- Pernyataan batasan dan daftar hal yang belum terbukti.
+
+**Gerbang lulus**
+- Tidak ada gap material yang disembunyikan.
+- Semua angka penting memiliki jejak sumber.
+- Reviewer dapat menelusuri angka dari ringkasan ke register lalu ke file sumber.
+- Persetujuan final pelaporan dilakukan oleh pihak perusahaan dan/atau profesional pajak yang berwenang.
+
+**Status awal:** BLOCKED BY PHASES 1–6.
+
+---
+
+## 6. Struktur workbook kerja yang disarankan
+
+Workbook adalah media pencatatan angka; `ROADMAP.md` tetap mengendalikan proses.
+
+| Sheet | Isi minimum |
+|---|---|
+| Dashboard | Status fase, jumlah dokumen, nominal terverifikasi, gap, isu terbuka |
+| Source Inventory | Path, SHA, jenis, tanggal, periode, keterbacaan |
+| SPT Masa 2025 | 12 masa, field SPT, halaman sumber, status bayar |
+| Sales Register | Invoice penjualan dan data nominal |
+| Output Tax Invoice | Faktur pajak keluaran dan relasi ke invoice |
+| Purchase Register | Invoice pemasok, nominal, klasifikasi |
+| Input Tax Invoice | Faktur pajak masukan dan relasi ke invoice |
+| PO Register | Nilai pesanan dan status keterkaitan |
+| Payment Register | Pembayaran aktual dan dokumen bukti |
+| Bank & Cash | Mutasi kas/bank yang tersedia |
+| PPh Register | Bukti potong/setor dan jenis pajak yang benar-benar ditemukan |
+| Tax Reconciliation | Rekonsiliasi per masa |
+| Financial Statements | Draft laporan berbasis register |
+| Evidence Gaps | Bukti hilang, selisih, dampak, tindakan |
+| Change Log | Perubahan data, koreksi, dan keputusan |
+
+### Field minimum untuk setiap nominal
+
+- ID transaksi unik.
+- Jenis transaksi.
+- Pihak lawan transaksi.
+- Nomor dokumen.
+- Tanggal dokumen.
+- Tanggal transaksi/penyerahan (jika tercantum).
+- Masa pajak (jika relevan).
+- DPP/nilai sebelum pajak.
+- PPN.
+- PPh/potongan lain (jika ada).
+- Total dokumen.
+- Nominal dibayar.
+- Tanggal pembayaran.
+- Status bukti.
+- Nama file sumber.
+- Halaman/lembar dan referensi lokasi angka.
+- Catatan ekstraksi dan reviewer.
+
+Jangan mengisi field yang tidak tersedia dengan angka nol. Gunakan kosong/NA dan jelaskan sebabnya.
+
+---
+
+## 7. Standar status dan tingkat keyakinan
+
+### Status data
+
+| Status | Arti |
+|---|---|
+| `TERVERIFIKASI` | Angka dibaca dari bukti yang relevan dan telah diperiksa silang |
+| `TEREKSTRAK` | Angka terbaca dari sumber, tetapi belum melalui pemeriksaan silang |
+| `HASIL_HITUNG` | Angka hasil formula dari data sumber yang tercatat |
+| `INFERENSI` | Dugaan kerja yang masuk akal tetapi belum dibuktikan; tidak boleh masuk angka final |
+| `BELUM_TERBUKTI` | Bukti yang diperlukan belum ditemukan |
+| `TIDAK_COCOK` | Dua atau lebih sumber menunjukkan nilai/identitas/tanggal berbeda |
+| `DI_LUAR_PERIODE` | Dokumen/transaksi bukan periode 2025 |
+| `DUPLIKAT` | Dokumen salinan/representasi transaksi yang sama |
+| `TIDAK_RELEVAN` | Tidak berkontribusi pada tujuan rekonstruksi 2025 |
+
+### Tingkat keyakinan
+
+- **A — kuat:** sumber primer jelas, terbaca, identitas dan nominal cocok dengan bukti pendukung.
+- **B — memadai:** sumber primer terbaca, tetapi bukti silang belum lengkap.
+- **C — terbatas:** hasil ekstraksi ambigu atau hanya didukung sumber sekunder.
+- **D — belum dapat digunakan:** nominal/relasi transaksi belum terbukti.
+
+Tingkat keyakinan bukan pengganti status. Contoh: sebuah angka bisa berstatus TEREKSTRAK dengan keyakinan B.
+
+---
+
+## 8. Format pembaruan wajib setiap fase
+
+Setiap kali fase dikerjakan, perbarui bagian fase terkait dengan format berikut. Jangan hanya menulis “selesai”.
+
+```text
+FASE:
+TANGGAL UPDATE:
+STATUS: NOT STARTED / IN PROGRESS / BLOCKED / REVIEW / DONE
+SUMBER YANG DIPERIKSA:
+JUMLAH DOKUMEN DIPERIKSA:
+OUTPUT/FILE YANG DIPERBARUI:
+HASIL TERBUKTI:
+NOMINAL YANG BERHASIL DIEKSTRAK:
+SELISIH/TEMUAN:
+ITEM BELUM TERBUKTI:
+BLOCKER:
+KEPUTUSAN YANG DIPERLUKAN:
+KRITERIA LULUS YANG SUDAH DIPENUHI:
+KRITERIA LULUS YANG BELUM DIPENUHI:
+LANGKAH BERIKUTNYA:
+COMMIT/REFERENSI:
+```
+
+### Aturan status fase
+
+- **NOT STARTED:** belum ada pemeriksaan yang dilakukan.
+- **IN PROGRESS:** pekerjaan sedang berlangsung; output sementara tidak dianggap final.
+- **BLOCKED:** ada ketergantungan atau hambatan yang mencegah pekerjaan berlanjut.
+- **REVIEW:** output fase tersedia dan menunggu pemeriksaan.
+- **DONE:** seluruh kriteria lulus fase terpenuhi, sumber tercatat, dan hasil telah direview.
+
+Fase tidak boleh diberi status DONE hanya karena semua file sudah diproses oleh OCR/ekstraksi.
+
+---
+
+## 9. Analisis berkala dan kontrol mutu
+
+Pada setiap akhir fase, lakukan evaluasi berikut:
+
+1. **Coverage:** berapa dokumen yang ada dibanding yang sudah diperiksa?
+2. **Completeness:** field nominal/tanggal/identitas apa yang masih kosong?
+3. **Traceability:** apakah setiap angka bisa ditelusuri ke file dan halaman/lembar?
+4. **Consistency:** apakah PO, invoice, faktur pajak, pembayaran, dan SPT saling cocok?
+5. **Period cut-off:** apakah dokumen 2024/2026 tercampur dengan 2025?
+6. **Duplication:** apakah satu transaksi dihitung lebih dari sekali?
+7. **Evidence quality:** apakah sumber primer tersedia atau hanya spreadsheet/catatan?
+8. **Tax treatment:** apakah perlakuan pajak telah didukung aturan yang berlaku dan review yang kompeten?
+9. **Unresolved exposure:** berapa nominal yang masih belum terbukti atau tidak cocok?
+10. **Next action:** tindakan terkecil yang paling efektif untuk membuka blocker.
+
+Dashboard harus menampilkan minimal:
+- Jumlah dokumen terinventarisasi/diperiksa.
+- Jumlah transaksi teridentifikasi.
+- Total nominal terekstrak dan total nominal terverifikasi (jangan disamakan).
+- Total nilai yang belum terbukti.
+- Jumlah selisih terbuka.
+- Status rekonsiliasi tiap masa SPT.
+- Status fase dan blocker utama.
+
+---
+
+## 10. Larangan dan pengamanan ruang lingkup
+
+- Dilarang mengalihkan fokus ke pencocokan surat jalan/kuantitas tanpa alasan nominal atau pajak yang jelas.
+- Dilarang menyebut semua nilai PO sebagai biaya atau semua nilai invoice sebagai kas masuk/keluar.
+- Dilarang menandai transaksi lunas tanpa bukti pembayaran.
+- Dilarang mengisi angka kosong berdasarkan kebiasaan, tarif perkiraan, atau pola bulan lain.
+- Dilarang menganggap semua faktur pajak masukan dapat dikreditkan.
+- Dilarang menganggap angka SPT sebagai bukti bahwa pembayaran pajak telah dilakukan.
+- Dilarang mencampur transaksi 2026 dengan laporan 2025.
+- Dilarang menghapus selisih atau gap agar rekonsiliasi tampak seimbang.
+- Dilarang menggunakan layanan berbayar atau menimbulkan biaya tanpa persetujuan eksplisit.
+- Dilarang melakukan perubahan terhadap file bukti asli.
+- Dilarang menyatakan laporan siap disampaikan sebelum review akhir pihak yang berwenang.
+
+Jika ada pekerjaan baru di luar mandat, catat sebagai **OUT OF SCOPE** dan jangan mengerjakannya sebelum prioritas fase utama diselesaikan atau ada persetujuan perubahan ruang lingkup.
+
+---
+
+## 11. Urutan eksekusi yang disepakati
+
+Urutan standar:
+1. Fase 0 — baseline dan inventaris.
+2. Fase 1 — SPT masa.
+3. Fase 2 — penjualan.
+4. Fase 3 — pembelian/pengeluaran.
+5. Fase 4 — pembayaran/kas/bank.
+6. Fase 5 — rekonsiliasi pajak.
+7. Fase 6 — laporan keuangan pendukung.
+8. Fase 7 — gap, review, dan paket final.
+
+Fase 2 dan 3 dapat berjalan paralel setelah inventaris sumber dikunci. Fase 4 dapat dimulai paralel jika bukti pembayaran tersedia. Fase 5 tetap bergantung pada register fase 1–4. Fase 6 bergantung pada transaksi dan saldo yang cukup. Fase 7 menutup seluruh pekerjaan.
+
+**Prioritas pertama setelah roadmap ini disimpan:** jalankan ulang Fase 0, lalu tuntaskan ekstraksi dan verifikasi 12 SPT pada Fase 1. Jangan memulai kesimpulan pajak final sebelum register transaksi dan bukti pendukung selesai.
+
+---
+
+## 12. Change Log
+
+| Tanggal | Perubahan | Alasan | Disetujui oleh |
+|---|---|---|---|
+| 2026-12-27 | Membuat roadmap kendali awal; menetapkan fokus nominal rupiah, bukti transaksi, SPT, rekonsiliasi, dan larangan mengarang data | Menjaga pekerjaan terarah dan dapat diaudit | Arahan pemilik proyek |
+
+---
+
+## 13. Catatan batasan
+
+Dokumen ini adalah metodologi dan rencana kerja rekonstruksi, bukan opini pajak final. Penentuan perlakuan pajak, kelayakan pengkreditan, kewajiban, pembetulan, dan penyampaian SPT harus diverifikasi terhadap peraturan yang berlaku untuk periode terkait dan direview oleh pihak yang kompeten. Jika bukti tidak tersedia, hasil harus menyatakan keterbatasan tersebut secara terbuka.
