@@ -609,3 +609,22 @@ Tree repo pada HEAD `072b9b588dd1fe6bac2a9b2188471e60b6c37db7` telah diperiksa r
 GitHub Actions artifact yang tersedia saat pemeriksaan read-only: 0. Konektor GitHub dapat mengembalikan PDF sebagai base64, tetapi jalur transfer ke lingkungan ekstraksi lokal belum tersedia pada sesi ini. Tidak dijalankan workflow, tidak digunakan OCR berbayar, tidak dibuat branch, dan tidak dilakukan deployment. Fase 2–4 tidak boleh diisi dengan nominal perkiraan.
 
 **Gerbang berikutnya:** sediakan arsip ZIP dokumen moneter dari repo (invoice, faktur pajak, PO, dan bukti pembayaran/bank) sebagai lampiran yang dapat diekstrak lokal; setelah itu lanjutkan ekstraksi per dokumen dan matching ke register SPT.
+
+
+---
+
+## Pembaruan kemajuan — arsip Bakrie diterima (27 Desember 2026)
+
+Tiga arsip ZIP Bakrie telah diterima dan dibuka lokal: PO (14 PDF), invoice (8 PDF), dan faktur pajak (14 PDF). Dua belas faktur pajak berhasil diekstrak teksnya dan diregister dalam `BAKRIE_FAKTUR_PAJAK_REGISTER.csv`. Empat faktur bertanda tangan elektronik Januari 2026 walaupun nama file/referensinya menunjuk 2025; satu faktur terkait PO Desember 2024 tetapi ditandatangani Juli 2025. Semua anomali periode ditandai, bukan dipaksakan masuk 2025.
+
+Nominal faktur pajak yang diekstrak belum menjadi omzet final. Perlu pencocokan ke invoice, tanggal penyerahan, masa pajak, dan SPT. PO dan invoice sebagian besar berupa pindai; OCR lokal belum berhasil diselesaikan dalam batas waktu eksekusi, sehingga nominal PO/invoice belum dinyatakan terverifikasi. Ketiga ZIP tidak menyediakan bukti transfer/rekening koran/kuitansi yang dapat membuktikan pembayaran.
+
+### Status fase yang diperbarui
+- **Fase 0 — IN PROGRESS:** tiga arsip Bakrie sudah diterima; isi 12 faktur pajak diekstrak. PO/invoice dan bukti pembayaran masih perlu diperiksa.
+- **Fase 1 — IN PROGRESS:** register SPT tersedia; matching faktur pajak Bakrie dan bukti BPE/NTPN belum selesai.
+- **Fase 2 — IN PROGRESS (parsial):** faktur pajak penjualan Bakrie diekstrak; invoice penjualan belum terverifikasi dan pencocokan masa pajak belum selesai.
+- **Fase 3 — NOT STARTED untuk nominal PO/invoice:** dokumen PO/invoice belum diekstrak secara andal.
+- **Fase 4 — BLOCKED:** belum ada bukti pembayaran bank/kas dari arsip yang diterima.
+- **Fase 5–7 — NOT READY:** menunggu register transaksi lengkap, matching, dan bukti pembayaran.
+
+File kerja baru: `BAKRIE_FAKTUR_PAJAK_REGISTER.csv`. Tidak ada branch baru, deployment, atau layanan OCR berbayar.
