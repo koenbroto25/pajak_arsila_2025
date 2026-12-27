@@ -708,3 +708,35 @@ Kontrol anti-duplikasi:
 - PO tetap bukti pesanan, bukan bukti invoice, penyerahan, pembayaran, atau beban yang telah terealisasi.
 
 Dengan aturan ini, PO/0725/015 bertanggal 03-07-2025 tetap menjadi PO rujukan sementara. Harus dibandingkan isi dan lingkupnya dengan PO/0825/052 serta faktur/invoice terkait; status DRAFT tidak menghapus keberadaannya.
+
+
+---
+
+## Rekonsiliasi SPT Oktober dan Desember — pembaruan 2026-12-28
+
+Register kendali baru: `SPT_RECONCILIATION_GAPS_2025.csv`. Pembaruan ini sengaja merekam status *belum dapat diuji* bila isi nominal sumber belum tersedia; tidak mengubah status tersebut menjadi cocok/tidak cocok berdasarkan nama file.
+
+### Oktober 2025
+- SPT mencatat DPP penyerahan Rp246.400.000 dan PPN keluaran/kurang bayar Rp29.568.000.
+- Dari register yang saat ini telah diekstrak, belum ada dokumen Bakrie, SAMI, atau Korindo yang nominal dan tanggal penyerahannya dapat ditautkan secara andal ke masa Oktober.
+- Status rekonsiliasi: **BELUM DAPAT DIUJI**. Tidak ada selisih yang dihitung karena angka sumber transaksi belum tersedia.
+- Bukti BPE dan NTPN/bukti setor Rp29.568.000 tetap belum ditemukan pada PDF SPT.
+
+### Desember 2025
+- SPT mencatat DPP penyerahan Rp18.150.000 dan PPN keluaran/kurang bayar Rp2.178.000.
+- Kandidat sumber yang perlu diekstrak: dua invoice SAMI (19 dan 22 Desember), dua faktur SAMI (19 dan 22 Desember), PO SAMI Desember; invoice dan faktur Korindo 20 Desember serta PO Korindo 17 Desember.
+- Nominal sumber SAMI/Korindo belum diekstrak dari file biner repo pada sesi ini. Karena itu belum dapat dinyatakan cocok atau tidak cocok.
+- Faktur Bakrie terkait PO/1225/214 mencatat harga jual Rp90.000.000, DPP Rp82.500.000, PPN Rp9.900.000, tetapi tanda tangan elektroniknya 27 Januari 2026. Dokumen ini **tidak otomatis** dimasukkan ke masa Desember 2025. PO/1225/225 senilai Rp30.000.000 adalah jaminan tabung tanpa PPN; bukan bukti penjualan, beban, atau pembayaran.
+- Bukti BPE dan NTPN/bukti setor Rp2.178.000 tetap belum ditemukan pada PDF SPT.
+
+### Batas akses dan langkah berikutnya
+File SAMI/Korindo yang tersedia di repo tercatat di `SOURCE_INVENTORY.csv`, tetapi isi nominalnya belum dapat diperiksa dari salinan biner yang tersedia pada lingkungan kerja sesi ini. Konektor file GitHub yang dipakai untuk pemeriksaan saat ini menyediakan teks/metadata; jangan mengisi nominal XLSX/PDF/JPEG hanya dari nama file atau metadata. Tidak ada OCR berbayar, branch baru, deployment, atau biaya tambahan yang dijalankan.
+
+Urutan kerja berikutnya:
+1. Dapatkan salinan biner lokal dari dokumen SAMI dan Korindo yang tercantum pada register gap; ekstrak dan verifikasi nominal invoice/faktur/PO.
+2. Cocokkan transaksi dengan tanggal penyerahan, tanggal invoice/faktur, dan masa pajak; tandai transaksi lintas tahun secara eksplisit.
+3. Lengkapi register perbedaan DPP/PPN untuk Oktober dan Desember setelah nominal sumber tersedia.
+4. Telusuri BPE dan NTPN/bukti setor untuk semua masa SPT yang masih berstatus TERBUKA.
+5. Setelah itu lanjutkan rekonsiliasi seluruh masa dan penyusunan workbook; Fase 5–7 belum siap.
+
+**Status fase:** Fase 0 tetap IN PROGRESS; Fase 1 register 12 SPT tersedia tetapi BPE/NTPN belum lengkap; Fase 2 parsial (Bakrie); Fase 3 parsial (PO/invoice Bakrie); Fase 4 BLOCKED oleh bukti bank/kas yang belum tersedia; Fase 5–7 NOT READY. Gerbang fase tidak dinyatakan lulus.
