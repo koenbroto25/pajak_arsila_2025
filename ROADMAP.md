@@ -503,9 +503,31 @@ Fase 2 dan 3 dapat berjalan paralel setelah inventaris sumber dikunci. Fase 4 da
 | 2026-12-27 | Menambahkan temuan cut-off workbook Bakrie: penyerahan lintas tahun dan anomali tanggal 4 Desember 2026 pada kelompok PO 2025; memperjelas bahwa nominal invoice/faktur pajak belum diekstrak karena file biner belum tersedia lokal | Mencegah tanggal/label internal dianggap bukti nominal atau pembayaran | Arahan pemilik proyek |
 | 2026-12-27 | Memverifikasi ulang angka tabel SPT 12 masa; mengoreksi register agar Harga Jual/Penyerahan terpisah dari DPP yang ditampilkan SPT | Mencegah salah tafsir kolom Harga Jual sebagai DPP | Arahan pemilik proyek |
 | 2026-12-27 | Memperbarui SOURCE_INVENTORY.csv: 12 SPT ditandai isi diperiksa, workbook Bakrie diperiksa parsial, satu salinan faktur pajak SAMI ditandai duplikat biner, dan tiga file kerja ditandai output kerja | Menyamakan status inventaris dengan pekerjaan pemeriksaan yang benar-benar telah dilakukan | Arahan pemilik proyek |
+| 2026-12-27 | Mengklarifikasi kompensasi PPN Rp286.000 yang bergulir Mei–September dan memperbarui kolom kompensasi pada register | Mencegah penghitungan ganda saldo lebih bayar yang sama | Arahan pemilik proyek |
 
 ---
 
 ## 13. Catatan batasan
 
 Dokumen ini adalah metodologi dan rencana kerja rekonstruksi, bukan opini pajak final. Penentuan perlakuan pajak, kelayakan pengkreditan, kewajiban, pembetulan, dan penyampaian SPT harus diverifikasi terhadap peraturan yang berlaku untuk periode terkait dan direview oleh pihak yang kompeten. Jika bukti tidak tersedia, hasil harus menyatakan keterbatasan tersebut secara terbuka.
+
+
+### Klarifikasi lanjutan Fase 1 — saldo kompensasi PPN Mei–September 2025
+
+Pemeriksaan ulang teks Bagian II dan III pada SPT bulanan menunjukkan pola saldo kompensasi berikut:
+
+| Masa | Pajak Masukan yang dapat diperhitungkan (II.G) | Kompensasi dari masa sebelumnya (II.E) | PPN kurang/(lebih) bayar (III.E) | Perlakuan |
+|---|---:|---:|---:|---|
+| Mei | Rp286.000 | Rp0 | (Rp286.000) | SPT memilih kompensasi; saldo awal terbentuk |
+| Juni | Rp286.000 | Rp286.000 | (Rp286.000) | Saldo Mei dibawa, bukan kredit baru |
+| Juli | Rp286.000 | Rp286.000 | (Rp286.000) | Saldo yang sama berlanjut, bukan kredit baru |
+| Agustus | Rp286.000 | Rp286.000 | (Rp286.000) | Saldo yang sama berlanjut, bukan kredit baru |
+| September | Rp2.070.750 | Rp286.000 | Rp17.903.875 | Termasuk kompensasi Rp286.000; sisa Pajak Masukan masa September secara aritmetika Rp1.784.750 |
+
+**Kontrol anti-penghitungan ganda:** nilai Rp286.000 yang muncul pada Juni, Juli, Agustus, dan September merupakan jejak kompensasi saldo yang sama. Jangan menjumlahkan empat kemunculan tersebut sebagai empat kredit baru. Sumber saldo awal Rp286.000 berasal dari Pajak Masukan Mei; penggunaan dan kontinuitas saldo perlu tetap dicocokkan dengan SPT lengkap/riwayat pelaporan bila tersedia.
+
+**Dampak pada status Fase 1:** angka bulanan Bagian III.E telah dibaca untuk bulan yang diperiksa, tetapi belum ada bukti setor/NTPN. Karena itu register mencatat kurang bayar sebagai angka pelaporan, bukan pembayaran aktual. Rekonsiliasi saldo kompensasi secara fiskal belum dinyatakan final sampai dokumen/riwayat yang relevan diverifikasi.
+
+| Tanggal | Perubahan | Alasan | Disetujui oleh |
+|---|---|---|---|
+| 2026-12-27 | Mengklarifikasi saldo kompensasi PPN Rp286.000 yang bergulir Mei–September; register membedakan kompensasi masa sebelumnya dari Pajak Masukan yang diperhitungkan | Mencegah empat kemunculan saldo yang sama dihitung sebagai empat kredit baru | Arahan pemilik proyek |
