@@ -531,3 +531,15 @@ Pemeriksaan ulang teks Bagian II dan III pada SPT bulanan menunjukkan pola saldo
 | Tanggal | Perubahan | Alasan | Disetujui oleh |
 |---|---|---|---|
 | 2026-12-27 | Mengklarifikasi saldo kompensasi PPN Rp286.000 yang bergulir Mei–September; register membedakan kompensasi masa sebelumnya dari Pajak Masukan yang diperhitungkan | Mencegah empat kemunculan saldo yang sama dihitung sebagai empat kredit baru | Arahan pemilik proyek |
+
+
+### Klarifikasi Fase 1 — SPT Pembetulan Januari dan Februari
+
+Pemeriksaan Bagian III pada dua SPT berstatus PEMBETULAN menunjukkan bahwa nilai PPN kurang bayar pada Bagian III.E berbeda makna dengan selisih akibat pembetulan pada Bagian III.G:
+
+| Masa | Status | PPN kurang bayar Bagian III.E | PPN akibat pembetulan Bagian III.G |
+|---|---|---:|---:|
+| Januari 2025 | PEMBETULAN | Rp5.489.000 | Rp0 |
+| Februari 2025 | PEMBETULAN | Rp9.942.838 | Rp0 |
+
+Bagian III.F (nilai pada SPT yang dibetulkan sebelumnya) sama dengan Bagian III.E pada masing-masing formulir, sehingga Bagian III.G = III.E − III.F = Rp0. Artinya angka III.E adalah posisi kurang bayar yang tercantum pada formulir pembetulan, tetapi formulir ini tidak menunjukkan tambahan selisih akibat pembetulan. Angka tersebut juga tidak membuktikan bahwa pembayaran telah dilakukan. Register kini memisahkan kolom `ppn_kurang_lebih_bayar_rp` dari `ppn_selisih_akibat_pembetulan_spt_rp` agar keduanya tidak disamakan.
