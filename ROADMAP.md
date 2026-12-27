@@ -695,3 +695,16 @@ Nilai DPP dan PPN cocok tepat. Kedua baris faktur pada `BAKRIE_FAKTUR_PAJAK_REGI
 Tidak ada kesimpulan bahwa PPN kurang bayar September Rp17.903.875 telah dibayar; SPT/register tetap berstatus TIDAK DIBUKTIKAN OLEH SPT. Kecocokan ini juga tidak membuktikan penerimaan kas.
 
 **Catatan integritas data:** ditemukan dan diperbaiki dua baris CSV antrean invoice Solar yang sebelumnya memiliki fragmen duplikat setelah kolom catatan. Kedua baris kini harus diperiksa kembali sebagai CSV valid sebelum analisis lanjutan.
+
+
+### Kebijakan interpretasi PO Bakrie — dikonfirmasi pemilik dokumen (2026-12-28)
+
+PO Bakrie berstatus DRAFT tetap diperlakukan sebagai PO/rujukan pesanan dalam rekonstruksi apabila tidak ditemukan PO lain dengan isi/transaksi yang sama sebagai pengganti. Praktik penerbitan PO draft tanpa susulan PO asli telah dikonfirmasi pemilik dokumen. Karena itu, status DRAFT saja bukan alasan untuk mengeluarkan PO dari register atau menandainya tidak berlaku.
+
+Kontrol anti-duplikasi:
+- Pertahankan PO draft sebagai dokumen rujukan bila tidak ditemukan dokumen pengganti yang sama isi/transaksinya.
+- Jika ditemukan PO lain yang sama isi/transaksinya, hubungkan sebagai duplikasi/pengganti; jangan menjumlahkan keduanya sebagai dua pesanan.
+- Jika ada perbedaan isi, nilai, tanggal, atau lingkup, jangan menganggapnya duplikat otomatis; catat perbedaan dan minta klarifikasi.
+- PO tetap bukti pesanan, bukan bukti invoice, penyerahan, pembayaran, atau beban yang telah terealisasi.
+
+Dengan aturan ini, PO/0725/015 bertanggal 03-07-2025 tetap menjadi PO rujukan sementara. Harus dibandingkan isi dan lingkupnya dengan PO/0825/052 serta faktur/invoice terkait; status DRAFT tidak menghapus keberadaannya.
