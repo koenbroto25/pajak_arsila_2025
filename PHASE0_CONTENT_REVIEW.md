@@ -135,3 +135,29 @@ Angka di atas adalah angka formulir yang terbaca, bukan rekonsiliasi dengan invo
 - `ppn_kurang_lebih_bayar_rp`
 
 Ini merupakan koreksi definisi kolom untuk mencegah angka Harga Jual dibaca keliru sebagai DPP. Pemeriksaan silang ke invoice/faktur pajak belum dilakukan.
+
+
+## 10. Klarifikasi kompensasi PPN Mei–September 2025
+
+Pemeriksaan ulang Bagian II.E, II.G, dan III.E pada PDF SPT lokal menunjukkan alur yang lebih spesifik daripada catatan awal:
+
+| Masa | Kompensasi II.E | Pajak Masukan dapat diperhitungkan II.G | PPN kurang/(lebih) bayar III.E |
+|---|---:|---:|---:|
+| Mei | Rp0 | Rp286.000 | (Rp286.000) |
+| Juni | Rp286.000 | Rp286.000 | (Rp286.000) |
+| Juli | Rp286.000 | Rp286.000 | (Rp286.000) |
+| Agustus | Rp286.000 | Rp286.000 | (Rp286.000) |
+| September | Rp286.000 | Rp2.070.750 | Rp17.903.875 |
+
+Mei memilih opsi kompensasi pada Bagian III.H. Mulai Juni, Bagian II.E menunjukkan kompensasi Rp286.000 dari masa sebelumnya; nilai yang sama muncul berlanjut sampai September. Karena itu Rp286.000 adalah saldo bergulir, bukan empat kredit baru pada Juni–September. Untuk September, selisih aritmetis II.G dikurangi II.E adalah Rp1.784.750 sebagai Pajak Masukan selain kompensasi (bukan klasifikasi final atas invoice sumber).
+
+SPT_REGISTER_2025.csv telah diperbarui: kolom kompensasi kini mencatat Rp286.000 pada Juni, Juli, Agustus, dan September, dengan catatan eksplisit bahwa kemunculan berulang adalah saldo yang sama. Nilai pada kolom Pajak Masukan yang dapat diperhitungkan tetap sesuai Bagian II.G. Jangan menjumlahkan kolom kompensasi antarbulan sebagai kredit baru.
+
+## 11. Uji akses dokumen biner melalui GitHub — blocker masih terbuka
+
+Konektor GitHub berhasil mengembalikan satu PDF invoice Bakrie dalam bentuk base64 dan metadata blob, sehingga akses ke byte biner di sisi konektor terbukti tersedia. Namun lingkungan eksekusi yang tersedia untuk sesi ini tidak menyediakan jalur untuk menulis/menyerahkan hasil base64 tersebut menjadi file lokal yang dapat dibaca pdftotext/parser XLSX, dan tidak memiliki fasilitas decoding/dekompresi yang diperlukan untuk mengekstrak konten dokumen secara andal. Percobaan ini tidak menghasilkan ekstraksi nominal.
+
+Dengan demikian:
+- Tidak ada nominal invoice/faktur pajak yang diklaim telah diperiksa.
+- Status blocker berubah dari “konektor tidak dapat mengembalikan biner” menjadi “biner dapat diambil sebagai base64, tetapi belum dapat dipindahkan ke lingkungan ekstraksi lokal”.
+- Tidak digunakan OCR/layanan berbayar dan tidak dilakukan deployment.
