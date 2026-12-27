@@ -166,7 +166,7 @@ Urutan fase tidak boleh dilompati. Pekerjaan paralel diperbolehkan hanya jika de
 - Setiap nominal memiliki halaman sumber.
 - Angka kurang/lebih bayar tidak diberi status lunas tanpa bukti pembayaran.
 
-**Status aktual (2026-12-27): IN PROGRESS.** Semua 12 PDF berhasil dibaca dan ringkasan angka utama diekstrak ke `SPT_REGISTER_2025.csv`. Januari dan Februari bertanda PEMBETULAN; bulan lainnya NORMAL. Ekstraksi ini belum dianggap final: seluruh field lanjutan, visual verifikasi angka yang ambigu, bukti penerimaan pelaporan, dan rekonsiliasi kompensasi masih harus dituntaskan. SPT tidak membuktikan pembayaran.
+**Status aktual (2026-12-27): IN PROGRESS.** Semua 12 PDF (dua halaman per file) telah dibaca ulang. Register diperbaiki untuk memisahkan Harga Jual/Penyerahan dari DPP yang ditampilkan SPT; contoh April: Rp66.000.000 vs Rp60.500.000. Angka utama per masa dan status NORMAL/PEMBETULAN tercatat, tetapi nomor/tanda terima, tanggal lapor, bukti penerimaan, seluruh rincian lampiran, serta penelusuran kompensasi belum tuntas. SPT tidak membuktikan pembayaran.
 
 ### FASE 2 — Ekstraksi transaksi penjualan dan pendapatan
 
@@ -498,7 +498,7 @@ Fase 2 dan 3 dapat berjalan paralel setelah inventaris sumber dikunci. Fase 4 da
 
 | Tanggal | Perubahan | Alasan | Disetujui oleh |
 |---|---|---|---|
-| 2026-12-27 | Membuat roadmap kendali awal; menetapkan fokus nominal rupiah, bukti transaksi, SPT, rekonsiliasi, dan larangan mengarang data | Menjaga pekerjaan terarah dan dapat diaudit | Arahan pemilik proyek |\n| 2026-12-27 | Menambahkan pemeriksaan isi parsial untuk 12 SPT dan 1 workbook Bakrie; menandai duplikasi biner; membuat register SPT dan laporan Fase 0 | Mengganti inventaris nama-file dengan temuan berbasis isi dan mencatat blocker secara eksplisit | Arahan pemilik proyek |\n| 2026-12-27 | Menambahkan temuan cut-off workbook Bakrie: penyerahan lintas tahun dan anomali tanggal 4 Desember 2026 pada kelompok PO 2025; memperjelas bahwa nominal invoice/faktur pajak belum diekstrak karena file biner belum tersedia lokal | Mencegah tanggal/label internal dianggap bukti nominal atau pembayaran | Arahan pemilik proyek |
+| 2026-12-27 | Membuat roadmap kendali awal; menetapkan fokus nominal rupiah, bukti transaksi, SPT, rekonsiliasi, dan larangan mengarang data | Menjaga pekerjaan terarah dan dapat diaudit | Arahan pemilik proyek |\n| 2026-12-27 | Menambahkan pemeriksaan isi parsial untuk 12 SPT dan 1 workbook Bakrie; menandai duplikasi biner; membuat register SPT dan laporan Fase 0 | Mengganti inventaris nama-file dengan temuan berbasis isi dan mencatat blocker secara eksplisit | Arahan pemilik proyek |\n| 2026-12-27 | Menambahkan temuan cut-off workbook Bakrie: penyerahan lintas tahun dan anomali tanggal 4 Desember 2026 pada kelompok PO 2025; memperjelas bahwa nominal invoice/faktur pajak belum diekstrak karena file biner belum tersedia lokal | Mencegah tanggal/label internal dianggap bukti nominal atau pembayaran | Arahan pemilik proyek |\n| 2026-12-27 | Memverifikasi ulang angka tabel SPT 12 masa; mengoreksi register agar Harga Jual/Penyerahan terpisah dari DPP yang ditampilkan SPT | Mencegah salah tafsir kolom Harga Jual sebagai DPP | Arahan pemilik proyek |
 
 ---
 
