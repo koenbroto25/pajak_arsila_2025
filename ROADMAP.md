@@ -8,7 +8,7 @@
 - **Periode utama:** 1 Januari–31 Desember 2025
 - **Tujuan:** merekonstruksi data transaksi bernilai rupiah dan menyiapkan dasar laporan pajak/keuangan yang dapat ditelusuri ke bukti sumber.
 - **Status awal dokumen:** BASELINE — pekerjaan rekonstruksi belum dinyatakan selesai.
-- **Snapshot inventaris awal:** Git tree SHA `f5de3a553c0170f003fe511f5fc9e8041dd82294` (harus diverifikasi ulang sebelum fase eksekusi).
+- **Snapshot inventaris Fase 0:** Git tree SHA `d4c34654ed1cd403dded4a0b34ac17ac16a7bd6e` (89 blob terinventarisasi; snapshot sebelum penambahan SOURCE_INVENTORY.csv).
 
 ---
 
@@ -116,23 +116,25 @@ Urutan fase tidak boleh dilompati. Pekerjaan paralel diperbolehkan hanya jika de
 **Tujuan:** memastikan sumber yang benar-benar tersedia dan mengunci daftar dokumen.
 
 **Pekerjaan**
-- [ ] Periksa branch `main`, commit HEAD, dan tree terbaru.
-- [ ] Inventarisasi semua file berdasarkan path, ekstensi, ukuran, dan SHA.
-- [ ] Kelompokkan dokumen: SPT, invoice, faktur pajak, PO/kontrak, bukti bayar, bukti potong/setor, bank/kas, spreadsheet indeks, identitas lawan transaksi.
-- [ ] Tandai dokumen 2024, 2025, dan 2026 secara terpisah.
-- [ ] Catat file duplikat, versi revisi, file sementara, dan file yang tidak dapat dibuka.
-- [ ] Buat daftar sumber utama dan daftar sumber yang perlu pemeriksaan visual.
+- [x] Periksa branch `main` dan tree terbaru melalui GitHub API. Default branch terkonfirmasi `main`; tree SHA saat inventarisasi: `d4c34654ed1cd403dded4a0b34ac17ac16a7bd6e`.
+- [x] Inventarisasi seluruh 89 blob berdasarkan path, ekstensi, ukuran, dan blob SHA; tree tidak terpotong.
+- [x] Buat `SOURCE_INVENTORY.csv` berisi 89 baris sumber dengan kategori awal, indikasi periode dari nama file, dan status pemeriksaan isi.
+- [x] Kelompokkan awal berdasarkan nama/path: SPT, invoice, faktur pajak, PO/pesanan, penawaran, identitas perpajakan, spreadsheet, dan dokumen lain.
+- [x] Tandai indikasi tahun dari nama file; penetapan periode final tetap menunggu pemeriksaan isi.
+- [ ] Periksa duplikasi isi/versi revisi, file sementara, dan keterbacaan dokumen satu per satu.
+- [ ] Validasi klasifikasi dan periode dari isi dokumen, bukan hanya nama file.
 
 **Output wajib**
-- `SOURCE_INVENTORY.csv` atau sheet inventaris setara.
-- Daftar file yang dapat dibaca/tidak dapat dibaca.
-- Snapshot commit/tree SHA dan tanggal pemeriksaan.
+- `SOURCE_INVENTORY.csv` — dibuat, 89 baris sumber metadata.
+- Daftar file yang dapat dibaca/tidak dapat dibaca — belum selesai; harus diverifikasi pada pemeriksaan isi.
+- Snapshot tree SHA: `d4c34654ed1cd403dded4a0b34ac17ac16a7bd6e`; inventarisasi 2026-12-27.
 
 **Gerbang lulus**
-- Seluruh file di `main` tercatat atau setiap pengecualian dijelaskan.
-- Tidak ada klaim bahwa dokumen tertentu tersedia jika belum diverifikasi.
+- Seluruh file di `main` tercatat atau setiap pengecualian dijelaskan. **TERPENUHI untuk metadata Git tree.**
+- Tidak ada klaim bahwa dokumen tertentu tersedia jika belum diverifikasi. **TERPENUHI pada inventaris metadata; isi dokumen belum diverifikasi.**
+- Keterbacaan, duplikasi konten, dan klasifikasi periode telah diperiksa. **BELUM TERPENUHI.**
 
-**Status awal:** NOT STARTED / perlu baseline ulang.
+**Status aktual (2026-12-27):** IN PROGRESS. Inventaris metadata 89 blob selesai dan `SOURCE_INVENTORY.csv` dibuat. Pemeriksaan isi/keterbacaan, duplikasi konten, klasifikasi periode final, dan pencarian bukti pembayaran/bank belum selesai.
 
 ### FASE 1 — Ekstraksi SPT Masa 2025
 
