@@ -563,3 +563,12 @@ Pemeriksaan ulang halaman 2 pada seluruh 12 PDF SPT menemukan tanggal tanda tang
 Untuk SPT berstatus NORMAL, tanggal tanda tangan yang tercetak berada setelah tanggal jatuh tempo pada formulir untuk Maret (49 hari), April (18), Juni (7), Juli (37), Agustus (7), September (53), Oktober (23), dan November (19). Mei ditandatangani 12 hari sebelum jatuh tempo; Desember 12 hari sebelum jatuh tempo. Januari dan Februari berstatus PEMBETULAN sehingga perbandingan dengan jatuh tempo SPT awal tidak digunakan untuk menyimpulkan keterlambatan.
 
 **Batas interpretasi:** tanggal tanda tangan pada PDF bukan dengan sendirinya bukti tanggal penerimaan/penyampaian elektronik. Catatan setelah jatuh tempo adalah indikator untuk ditelusuri, bukan kesimpulan pelanggaran atau dasar menghitung sanksi. Diperlukan Bukti Penerimaan Elektronik (BPE)/tanda terima DJP untuk memverifikasi tanggal penyampaian sebenarnya. Ini juga bukan bukti pembayaran PPN.
+
+
+### Pembaruan 2026-12-27 — register gap BPE dan bukti setor SPT
+
+Pemeriksaan teks pada seluruh 12 PDF SPT lokal (dua halaman per file) mencari penanda NTPN, kode billing, tanggal bayar/setor, SSP, dan bukti penerimaan elektronik. Tidak ditemukan penanda atau nomor bukti tersebut pada PDF SPT yang diperiksa. Batas temuan ini hanya isi 12 PDF SPT; ini **bukan** kesimpulan bahwa bukti tersebut tidak ada di bagian arsip lain atau akun DJP.
+
+Dibuat `SPT_EVIDENCE_GAP_2025.csv` untuk mengendalikan permintaan bukti per masa. Setiap masa berstatus TERBUKA sampai BPE/tanda terima DJP diverifikasi. Untuk masa dengan PPN kurang bayar, NTPN/bukti setor juga harus dicocokkan. Untuk Januari–Februari, diperlukan riwayat BPE SPT normal awal dan pembetulan. Untuk Mei–September, diperlukan jejak kompensasi saldo Rp286.000.
+
+**Status:** angka SPT dan tanggal tercetak sudah diregister; tanggal penyampaian elektronik dan pembayaran pajak belum terbukti. Tidak ada kesimpulan keterlambatan atau pelunasan yang dibuat dari tanggal tanda tangan.
