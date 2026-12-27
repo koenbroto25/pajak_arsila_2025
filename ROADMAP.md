@@ -615,7 +615,7 @@ GitHub Actions artifact yang tersedia saat pemeriksaan read-only: 0. Konektor Gi
 
 ## Pembaruan kemajuan — arsip Bakrie diterima (27 Desember 2026)
 
-Tiga arsip ZIP Bakrie telah diterima dan dibuka lokal: PO (14 PDF), invoice (8 PDF), dan faktur pajak (14 PDF). Dua belas faktur pajak berhasil diekstrak teksnya dan diregister dalam `BAKRIE_FAKTUR_PAJAK_REGISTER.csv`. Empat faktur bertanda tangan elektronik Januari 2026 walaupun nama file/referensinya menunjuk 2025; satu faktur terkait PO Desember 2024 tetapi ditandatangani Juli 2025. Semua anomali periode ditandai, bukan dipaksakan masuk 2025.
+Tiga arsip ZIP Bakrie telah diterima dan dibuka lokal: PO (14 PDF), invoice (8 PDF), dan faktur pajak (12 PDF). Dua belas faktur pajak berhasil diekstrak teksnya dan diregister dalam `BAKRIE_FAKTUR_PAJAK_REGISTER.csv`. Empat faktur bertanda tangan elektronik Januari 2026 walaupun nama file/referensinya menunjuk 2025; satu faktur terkait PO Desember 2024 tetapi ditandatangani Juli 2025. Semua anomali periode ditandai, bukan dipaksakan masuk 2025.
 
 Nominal faktur pajak yang diekstrak belum menjadi omzet final. Perlu pencocokan ke invoice, tanggal penyerahan, masa pajak, dan SPT. PO dan invoice sebagian besar berupa pindai; OCR lokal belum berhasil diselesaikan dalam batas waktu eksekusi, sehingga nominal PO/invoice belum dinyatakan terverifikasi. Ketiga ZIP tidak menyediakan bukti transfer/rekening koran/kuitansi yang dapat membuktikan pembayaran.
 
@@ -628,3 +628,10 @@ Nominal faktur pajak yang diekstrak belum menjadi omzet final. Perlu pencocokan 
 - **Fase 5–7 — NOT READY:** menunggu register transaksi lengkap, matching, dan bukti pembayaran.
 
 File kerja baru: `BAKRIE_FAKTUR_PAJAK_REGISTER.csv`. Tidak ada branch baru, deployment, atau layanan OCR berbayar.
+
+
+### Koreksi inventaris arsip Bakrie — 28 Desember 2026
+
+Pemeriksaan ulang daftar isi ZIP secara langsung mengonfirmasi jumlah PDF aktual: PO 14, invoice 8, dan faktur pajak 12. Angka 14 PDF untuk faktur pajak pada catatan kemajuan sebelumnya adalah salah hitung; direktori di dalam ZIP ikut terhitung sebagai entri, bukan PDF. Seluruh 12 PDF faktur pajak yang ada di arsip berhasil diekstrak sebagai teks dan tercakup dalam register. Untuk PO, 3 dari 14 PDF menghasilkan teks yang dapat dibaca langsung; 11 lainnya tidak menghasilkan teks yang cukup. Untuk invoice, 0 dari 8 PDF menghasilkan teks yang dapat dibaca langsung. OCR lokal sempat dicoba tetapi tidak selesai dalam batas waktu eksekusi; status ini bukan berarti seluruh opsi OCR telah habis. Belum ada nominal PO/invoice yang boleh dianggap tervalidasi.
+
+Catatan klasifikasi: faktur pajak Bakrie merupakan dokumen pajak keluaran PT Arsila sebagai penjual kepada Bakrie. Dokumen tersebut bukan bukti pembelian PT Arsila. Nilai faktur hanya menjadi kandidat data penjualan/PPN keluaran sampai tanggal transaksi/penyerahan dan masa pajak dicocokkan dengan invoice dan SPT.
