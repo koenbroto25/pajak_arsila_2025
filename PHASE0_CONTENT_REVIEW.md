@@ -202,3 +202,12 @@ Dibuat `SPT_EVIDENCE_GAP_2025.csv` sebagai daftar kendali bukti per masa. Seluru
 - Konfirmasi BPE untuk November yang angka SPT-nya nihil.
 
 Tanggal tanda tangan pada PDF tetap bukan tanggal penerimaan DJP. Tanpa BPE, tidak dibuat kesimpulan keterlambatan. Tanpa NTPN/bukti setor, tidak dibuat kesimpulan pembayaran.
+
+
+## 16. Pemeriksaan ulang seluruh worksheet workbook Bakrie
+
+Pemeriksaan lokal lanjutan memuat seluruh 16 worksheet, termasuk 12 worksheet berstatus hidden. Tidak ditemukan kolom tersembunyi. Terdapat 47 formula, dan formula yang ditinjau mengolah jumlah/kuantitas PO dan surat jalan (contohnya penjumlahan kuantitas dan perbandingan jumlah), bukan nominal uang.
+
+Nilai numerik pada worksheet yang diperiksa merupakan nomor urut atau jumlah/kuantitas. Tidak ditemukan kolom harga, DPP, PPN, total tagihan, atau nominal pembayaran. Sheet `Sheet6` memuat label status `TERBAYAR`; label tersebut tidak disertai bukti arus kas atau nilai pembayaran yang dapat diverifikasi, sehingga tidak boleh dipakai untuk menyatakan pelunasan.
+
+**Kesimpulan:** pemeriksaan worksheet hidden dan formula tidak menghasilkan nominal rupiah. Workbook Bakrie tetap bukan ledger moneter dan hanya dapat dipakai sebagai indeks/konteks pendukung. Tidak ada angka transaksi yang ditambahkan berdasarkan workbook ini.
