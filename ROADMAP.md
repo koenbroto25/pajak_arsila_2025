@@ -635,3 +635,22 @@ File kerja baru: `BAKRIE_FAKTUR_PAJAK_REGISTER.csv`. Tidak ada branch baru, depl
 Pemeriksaan ulang daftar isi ZIP secara langsung mengonfirmasi jumlah PDF aktual: PO 14, invoice 8, dan faktur pajak 12. Angka 14 PDF untuk faktur pajak pada catatan kemajuan sebelumnya adalah salah hitung; direktori di dalam ZIP ikut terhitung sebagai entri, bukan PDF. Seluruh 12 PDF faktur pajak yang ada di arsip berhasil diekstrak sebagai teks dan tercakup dalam register. Untuk PO, 3 dari 14 PDF menghasilkan teks yang dapat dibaca langsung; 11 lainnya tidak menghasilkan teks yang cukup. Untuk invoice, 0 dari 8 PDF menghasilkan teks yang dapat dibaca langsung. OCR lokal sempat dicoba tetapi tidak selesai dalam batas waktu eksekusi; status ini bukan berarti seluruh opsi OCR telah habis. Belum ada nominal PO/invoice yang boleh dianggap tervalidasi.
 
 Catatan klasifikasi: faktur pajak Bakrie merupakan dokumen pajak keluaran PT Arsila sebagai penjual kepada Bakrie. Dokumen tersebut bukan bukti pembelian PT Arsila. Nilai faktur hanya menjadi kandidat data penjualan/PPN keluaran sampai tanggal transaksi/penyerahan dan masa pajak dicocokkan dengan invoice dan SPT.
+
+
+### Kemajuan ekstraksi invoice dan PO Bakrie — 28 Desember 2026
+
+OCR lokal pada resolusi rendah disertai inspeksi visual halaman berhasil membaca tiga invoice Bakrie yang terkait kandidat transaksi 2025:
+
+| Dokumen | Tanggal invoice | Referensi PO pada isi | Subtotal (Rp) | PPN (Rp) | Total (Rp) |
+|---|---|---|---:|---:|---:|
+| INVOICE GAS PO0525049 20 MEI 2025.pdf | 22 Mei 2025 | PO/0525/049; uraian menyebut 20 Mei 2025 | 8.652.500 | 951.775 | 9.604.275 |
+| INVOICE Gas Co2 PO0725015.pdf | 6 Agustus 2025 | PO/0725/154 tanggal 30 Juli 2025 | 31.587.500 | 3.474.625 | 35.062.125 |
+| INVOICE GAS PO 0925078 22 SEPT 2025.pdf | 22 September 2025 | PO/0925/078 | 22.770.000 | 2.504.700 | 25.274.700 |
+
+Nominal invoice di atas terlihat pada dokumen hasil render dan telah dimasukkan ke antrean moneter. Ketiganya memiliki nilai subtotal/PPN yang cocok secara nominal dengan faktur pajak terkait yang sudah diregister. Ini merupakan matching nominal awal, belum bukti pembayaran dan belum konfirmasi masa pajak final. Perbedaan tanggal invoice 22 Mei dengan tanggal uraian 20 Mei dicatat untuk pemeriksaan cutoff. Nama file invoice CO2 menyebut PO0725015, tetapi isi invoice menyebut PO/0725/154; referensi internal pada isi dokumen yang harus dipakai saat matching, dengan mismatch nama file tetap dicatat.
+
+Satu PO 2025 yang teksnya terbaca langsung juga berhasil diekstrak: PO0125-212 SOLAR IKN.pdf, PO/0125/212 tanggal 24 Januari 2025, subtotal Rp112.000.000, PPN Rp12.320.000, total Rp124.320.000. Nilai ini cocok secara nominal dengan faktur pajak solar PO0125212. PO tetap hanya bukti pesanan, bukan bukti tagihan final atau pembayaran. Dua dokumen PO lain yang teksnya terbaca langsung merujuk tahun 2024 dan tidak dimasukkan ke register transaksi 2025.
+
+OCR batch berhenti karena batas waktu eksekusi. Invoice lain dan PO scan yang tersisa belum dinyatakan terbaca. Status antrean hanya diperbarui pada dokumen yang nominalnya dapat dibaca dan diperiksa; tidak ada nominal yang diisi dari perkiraan. Tidak ada bukti transfer/rekening koran/kuitansi pembayaran baru ditemukan.
+
+**Langkah lanjut:** selesaikan pembacaan invoice tahap 3/4 dan PO scan kandidat 2025; kemudian cocokkan semua faktur pajak Bakrie terhadap invoice/PO dan angka PPN keluaran pada SPT bulanan. Prioritaskan perbedaan masa, faktur bertanda tangan 2026, dan dokumen dengan referensi PO tidak konsisten.
