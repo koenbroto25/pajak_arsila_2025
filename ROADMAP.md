@@ -543,3 +543,14 @@ Pemeriksaan Bagian III pada dua SPT berstatus PEMBETULAN menunjukkan bahwa nilai
 | Februari 2025 | PEMBETULAN | Rp9.942.838 | Rp0 |
 
 Bagian III.F (nilai pada SPT yang dibetulkan sebelumnya) sama dengan Bagian III.E pada masing-masing formulir, sehingga Bagian III.G = III.E − III.F = Rp0. Artinya angka III.E adalah posisi kurang bayar yang tercantum pada formulir pembetulan, tetapi formulir ini tidak menunjukkan tambahan selisih akibat pembetulan. Angka tersebut juga tidak membuktikan bahwa pembayaran telah dilakukan. Register kini memisahkan kolom `ppn_kurang_lebih_bayar_rp` dari `ppn_selisih_akibat_pembetulan_spt_rp` agar keduanya tidak disamakan.
+
+
+### Pembaruan 2026-12-27 — antrean dokumen moneter 2025
+
+Inventaris 89 baris sumber dipilah untuk menyiapkan ekstraksi nominal. Dibuat `MONETARY_DOCUMENT_QUEUE_2025.csv` berisi 41 kandidat dokumen: 14 faktur pajak, 12 invoice, dan 15 PO/pesanan. Pemilihan menggunakan kategori dan indikasi periode pada metadata inventaris; dokumen berindikasi lintas tahun atau periode belum diketahui sengaja tetap dimasukkan sebagai kandidat untuk verifikasi, bukan dianggap transaksi 2025.
+
+Kolom nominal invoice, DPP, PPN, total tagihan, dan tanggal dokumen terverifikasi sengaja dikosongkan. Tidak ada nominal yang diekstrapolasi dari nama file. PO dipisahkan dari invoice dan faktur pajak, serta tidak dianggap bukti tagihan final atau pembayaran.
+
+Penyaringan nama/path inventaris tidak menemukan kandidat yang secara eksplisit bernama rekening koran, bukti transfer, kuitansi, bukti bayar, NTPN, SSP, atau billing. Ini hanya temuan pada metadata/nama file, bukan bukti bahwa seluruh isi arsip tidak memiliki bukti pembayaran. Status pembayaran tetap BELUM TERBUKTI sampai dokumen primer diperiksa.
+
+**Status:** Fase 0 tetap IN PROGRESS; Fase 2–4 belum dapat diselesaikan karena file moneter biner belum tersedia di lingkungan ekstraksi. Antrean ini adalah alat kendali pemeriksaan, bukan register nominal yang sudah diverifikasi.
