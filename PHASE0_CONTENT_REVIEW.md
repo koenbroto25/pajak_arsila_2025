@@ -161,3 +161,13 @@ Dengan demikian:
 - Tidak ada nominal invoice/faktur pajak yang diklaim telah diperiksa.
 - Status blocker berubah dari “konektor tidak dapat mengembalikan biner” menjadi “biner dapat diambil sebagai base64, tetapi belum dapat dipindahkan ke lingkungan ekstraksi lokal”.
 - Tidak digunakan OCR/layanan berbayar dan tidak dilakukan deployment.
+
+
+## 12. Pemeriksaan Bagian III.G pada SPT Pembetulan Januari–Februari
+
+Teks SPT Januari dan Februari 2025 berstatus PEMBETULAN menunjukkan:
+
+- Januari: Bagian III.E Rp5.489.000; Bagian III.F (SPT sebelumnya) Rp5.489.000; Bagian III.G Rp0.
+- Februari: Bagian III.E Rp9.942.838; Bagian III.F (SPT sebelumnya) Rp9.942.838; Bagian III.G Rp0.
+
+Jadi nilai kurang bayar pada III.E tidak boleh disebut sebagai tambahan pajak akibat pembetulan. Selisih pembetulan pada III.G adalah nol untuk kedua masa. Ini tidak membuktikan pembayaran atas kurang bayar tersebut; bukti setor/NTPN masih harus ditemukan. Kolom baru `ppn_selisih_akibat_pembetulan_spt_rp` ditambahkan ke register untuk memisahkan kedua konsep.
