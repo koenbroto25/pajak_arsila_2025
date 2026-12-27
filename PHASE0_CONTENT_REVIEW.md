@@ -290,3 +290,23 @@ Hasil ini telah dicatat di MONETARY_DOCUMENT_QUEUE_2025.csv. OCR batch dihentika
 OCR lokal pada gambar scan berhasil membaca 7 PO: PO/0525/049, PO/0725/154, PO/0925/076, PO/1125/148, PO/1225/223, PO/0225/124, dan PO/1224/096. Nilai yang terbaca dicatat di antrean moneter. Ini adalah transkripsi OCR, bukan verifikasi final terhadap dokumen asli.
 
 Tiga anomali perlu pemeriksaan visual: PO/0925/076 memiliki perbedaan subtotal dengan baris perkalian; PO/1225/223 memiliki pembacaan PPN OCR yang tidak konsisten dengan grand total; PO/1224/096 memiliki selisih Rp5.000 antara subtotal + PPN dan grand total. PO tahun 2024 tetap dipisahkan dari transaksi 2025. Dari 14 PO, 7 belum diekstrak; invoice belum terverifikasi. Tidak ada bukti pembayaran yang diperoleh dari PO.
+
+
+## 18. OCR lokal lanjutan — invoice dan PO Bakrie (2026-12-28)
+
+### Invoice tambahan yang terbaca
+1. `INVOICE SOLAR TAHAP 3 PO_0852_052.pdf`: invoice no. 121/AMS/INV/0825, tanggal 12-08-2025; subtotal Rp150.000.000, PPN Rp16.500.000, total Rp166.500.000. Referensi PO di OCR terbaca PO/0852/052; dokumen PO 12-08-2025 yang tersedia bernomor PO/0825/052. Kesesuaian nomor perlu pemeriksaan visual, meskipun nominalnya sama.
+2. `INVOICE SOLAR TAHAP 4 PO 0925076.pdf`: invoice no. 222/AMS/INV/0925, tanggal 22-09-2025; subtotal Rp75.000.000, PPN Rp8.250.000, total Rp83.250.000; referensi PO/0925/076.
+
+Kedua nominal invoice tersebut sama dengan faktur pajak terkait pada register. Ini adalah matching nominal, bukan bukti pembayaran atau keputusan masa pajak final.
+
+### PO tambahan yang terbaca
+- `GAS 0925_078 22 Sep 2025.pdf`: PO/0925/078, tanggal 22-09-2025; subtotal Rp22.770.000, PPN Rp2.504.700, grand total Rp25.274.700. Nilai total sama dengan invoice gas yang sudah diekstrak. OCR pada rincian baris barang perlu inspeksi visual.
+- `PO SOLAR 0825_052 12 agus 2025.pdf`: tanggal 12-08-2025; subtotal Rp150.000.000, PPN Rp16.500.000, total Rp166.500.000.
+- `PO JAMINAN TABUNG GAS 1225_225 23 Des 2025.pdf`: PO/1225/225, tanggal 23-12-2025; jaminan tabung, subtotal Rp30.000.000, PPN Rp0, grand total Rp30.000.000. Perlakuan sebagai deposit/jaminan perlu konfirmasi; tidak otomatis beban atau pembayaran.
+- `PO SOLAR PO_0725_015 3 Juli 2025.pdf`: PO/0725/015 tanggal 03-07-2025 berstatus DRAFT; OCR membaca subtotal Rp150.000.000, PPN Rp16.500.000, total Rp166.500.000. Jangan gunakan sebagai PO final. Perlu klarifikasi apakah pesanan berbeda dari Solar tahap 3 Agustus 2025.
+
+### Batasan dan koreksi status
+OCR dilakukan lokal tanpa layanan berbayar. Hasil OCR adalah alat bantu dan tidak menggantikan inspeksi visual. Nomor PO tahap 3 masih ambigu antara PO/0852/052 dan PO/0825/052. Dokumen DRAFT dipisahkan dari PO final. Tidak ditemukan bukti pembayaran dari dokumen PO/invoice ini.
+
+Status kerja invoice Bakrie: 5/8 PDF berhasil diekstrak lokal (tiga invoice gas dan dua invoice solar); sisa dokumen perlu pemeriksaan, termasuk pemisahan dokumen 2026. Status seluruh PO belum lulus verifikasi isi dan matching, sehingga angka PO tidak boleh dijumlahkan sebagai pembelian terealisasi.
