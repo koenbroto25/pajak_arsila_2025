@@ -584,3 +584,28 @@ Salinan lokal workbook diperiksa ulang dengan memuat seluruh worksheet termasuk 
 - Sheet `Sheet6` berisi status `TERBAYAR`, tetapi status ini tetap tidak disertai nilai atau bukti arus kas yang dapat diverifikasi.
 
 Kesimpulan terbatas: pemeriksaan hidden sheet dan formula tidak mengubah kesimpulan bahwa workbook ini bukan ledger nominal rupiah. Workbook tetap hanya indeks/konteks operasional. Tidak ada nominal baru yang dimasukkan ke rekonstruksi. Pemeriksaan ini dilakukan pada dua salinan lokal yang tersedia; keduanya memiliki ukuran sama, namun tidak dianggap menggantikan verifikasi ulang seluruh file sumber di GitHub.
+
+
+---
+
+## Catatan kemajuan tambahan — 27 Desember 2026
+
+### Pemeriksaan kerangka workbook
+File kerja lokal `Kerangka_Rekonstruksi_Pajak_Arsila_2025.xlsx` telah diperiksa pada lima sheet. Sheet SPT masih berupa template 12 masa dan belum berisi nomor BPE/tanggal lapor/bukti bayar; sheet matching invoice masih kosong dari transaksi; sheet Temuan & Gap telah memuat isu lintas tahun, anomali tanggal, dokumen SAMI/Korindo, dan gap bank/kas. Workbook ini bukan hasil rekonstruksi final. Angka SPT yang telah diekstrak tetap dirujuk dari `SPT_REGISTER_2025.csv`.
+
+### Verifikasi ulang bukti SPT
+Seluruh 12 PDF SPT diperiksa lagi untuk NTPN, kode billing, SSP, BPE, nomor tanda terima elektronik, dan tanggal bayar/setor. Tidak ditemukan identitas bukti tersebut di dalam PDF SPT. Kata "pembayaran" yang muncul merupakan judul bagian formulir pembayaran kembali Pajak Masukan, bukan bukti setoran. Status pembayaran tetap tidak terbukti dari SPT.
+
+### Cakupan entitas dan dokumen
+Tree repo pada HEAD `072b9b588dd1fe6bac2a9b2188471e60b6c37db7` telah diperiksa rekursif tanpa truncation. Dokumen moneter meliputi kelompok Bakrie Metal Industries, SAMI, dan Korindo. Kandidat 2025 telah masuk antrean `MONETARY_DOCUMENT_QUEUE_2025.csv`; seluruh nominal dan tanggal final tetap menunggu pemeriksaan isi dokumen biner. Dokumen 2024/2026 harus dipisahkan dan hanya digunakan sebagai konteks lintas-periode bila relevan.
+
+### Status fase setelah audit tambahan
+- **Fase 0 — IN PROGRESS:** metadata repo dan dokumen SPT/workbook tertentu diperiksa; isi seluruh dokumen moneter dan pencarian bukti bank/kas belum selesai.
+- **Fase 1 — IN PROGRESS:** 12 SPT diregister; BPE, NTPN, dan rekonsiliasi sumber transaksi belum lengkap.
+- **Fase 2–4 — BLOCKED untuk ekstraksi nominal:** belum ada file biner invoice/faktur pajak/PO dan bukti bank yang dapat dibaca di lingkungan ekstraksi lokal.
+- **Fase 5–7 — NOT READY:** menunggu register transaksi dan pembayaran.
+
+### Blocker akses biner
+GitHub Actions artifact yang tersedia saat pemeriksaan read-only: 0. Konektor GitHub dapat mengembalikan PDF sebagai base64, tetapi jalur transfer ke lingkungan ekstraksi lokal belum tersedia pada sesi ini. Tidak dijalankan workflow, tidak digunakan OCR berbayar, tidak dibuat branch, dan tidak dilakukan deployment. Fase 2–4 tidak boleh diisi dengan nominal perkiraan.
+
+**Gerbang berikutnya:** sediakan arsip ZIP dokumen moneter dari repo (invoice, faktur pajak, PO, dan bukti pembayaran/bank) sebagai lampiran yang dapat diekstrak lokal; setelah itu lanjutkan ekstraksi per dokumen dan matching ke register SPT.
