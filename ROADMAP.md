@@ -133,7 +133,7 @@ Urutan fase tidak boleh dilompati. Pekerjaan paralel diperbolehkan hanya jika de
 - `SOURCE_INVENTORY.csv` — inventaris metadata dan status pemeriksaan parsial; 12 SPT + 1 workbook diperiksa, 1 file duplikat ditandai.
 - `PHASE0_CONTENT_REVIEW.md` — temuan isi, batasan, dan pekerjaan tersisa.
 - `SPT_REGISTER_2025.csv` — ekstraksi awal angka utama 12 SPT; bukan bukti pembayaran.
-- Snapshot repository setelah output Fase 0: 92 blob (70 PDF, 14 XLSX, 2 TXT, 1 DOCX, 1 JPEG, 2 MD, 2 CSV) pada HEAD `598af6274f17faade3a0805f660b83856ea6d687`. Dua file tambahan adalah output kerja, bukan dokumen sumber eksternal.
+- Snapshot repository yang diverifikasi sebelum pembaruan ini: 92 blob (70 PDF, 14 XLSX, 2 TXT, 1 DOCX, 1 JPEG, 2 MD, 2 CSV) pada HEAD `4c6363bfd21da83b8f9be22bad8718220a3c426d`. Dua file tambahan adalah output kerja, bukan dokumen sumber eksternal.
 
 **Gerbang lulus**
 - Seluruh file sumber di `main` tercatat atau setiap pengecualian dijelaskan. **TERPENUHI untuk metadata snapshot; status inventaris isi masih parsial.**
@@ -141,7 +141,7 @@ Urutan fase tidak boleh dilompati. Pekerjaan paralel diperbolehkan hanya jika de
 - Keterbacaan, duplikasi konten, dan klasifikasi periode seluruh arsip telah diperiksa. **BELUM TERPENUHI.**
 - Bukti pembayaran bank/kas telah diidentifikasi atau gap-nya dibuktikan. **BELUM TERPENUHI.**
 
-**Status aktual (2026-12-27): IN PROGRESS.** Pemeriksaan isi lokal mencakup 12 SPT dan 1 workbook Bakrie. Seluruh 12 SPT dapat dibaca; Januari dan Februari bertanda PEMBETULAN. Satu pasangan file identik secara biner ditemukan. Pemeriksaan isi 76 dokumen sumber lainnya, validasi periode menyeluruh, dan identifikasi bukti pembayaran masih terbuka.
+**Status aktual (2026-12-27): IN PROGRESS.** Snapshot terbaru pada HEAD sebelum pembaruan ini berisi 92 blob. Pemeriksaan isi lokal mencakup 12 SPT dan 1 workbook Bakrie; seluruh 12 SPT dapat dibaca, Januari dan Februari bertanda PEMBETULAN, dan satu pasangan file identik secara biner ditemukan. Pemeriksaan lanjutan workbook menemukan risiko cut-off untuk penyerahan yang tercatat pada 2026 dan satu anomali tanggal 4 Desember 2026 pada kelompok PO 2025. Belum ada nominal rupiah invoice/faktur pajak yang diekstrak pada pembaruan ini karena salinan biner dokumen tersebut belum tersedia di lingkungan lokal. Validasi isi dokumen moneter, periode menyeluruh, serta bukti pembayaran tetap terbuka.
 
 ### FASE 1 — Ekstraksi SPT Masa 2025
 
@@ -498,7 +498,7 @@ Fase 2 dan 3 dapat berjalan paralel setelah inventaris sumber dikunci. Fase 4 da
 
 | Tanggal | Perubahan | Alasan | Disetujui oleh |
 |---|---|---|---|
-| 2026-12-27 | Membuat roadmap kendali awal; menetapkan fokus nominal rupiah, bukti transaksi, SPT, rekonsiliasi, dan larangan mengarang data | Menjaga pekerjaan terarah dan dapat diaudit | Arahan pemilik proyek |\n| 2026-12-27 | Menambahkan pemeriksaan isi parsial untuk 12 SPT dan 1 workbook Bakrie; menandai duplikasi biner; membuat register SPT dan laporan Fase 0 | Mengganti inventaris nama-file dengan temuan berbasis isi dan mencatat blocker secara eksplisit | Arahan pemilik proyek |
+| 2026-12-27 | Membuat roadmap kendali awal; menetapkan fokus nominal rupiah, bukti transaksi, SPT, rekonsiliasi, dan larangan mengarang data | Menjaga pekerjaan terarah dan dapat diaudit | Arahan pemilik proyek |\n| 2026-12-27 | Menambahkan pemeriksaan isi parsial untuk 12 SPT dan 1 workbook Bakrie; menandai duplikasi biner; membuat register SPT dan laporan Fase 0 | Mengganti inventaris nama-file dengan temuan berbasis isi dan mencatat blocker secara eksplisit | Arahan pemilik proyek |\n| 2026-12-27 | Menambahkan temuan cut-off workbook Bakrie: penyerahan lintas tahun dan anomali tanggal 4 Desember 2026 pada kelompok PO 2025; memperjelas bahwa nominal invoice/faktur pajak belum diekstrak karena file biner belum tersedia lokal | Mencegah tanggal/label internal dianggap bukti nominal atau pembayaran | Arahan pemilik proyek |
 
 ---
 
