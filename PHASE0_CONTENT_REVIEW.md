@@ -64,3 +64,29 @@ Akses GitHub binary melalui konektor tidak memberikan file biner langsung ke lin
 2. Pisahkan dokumen 2024/2026 dan tandai transaksi lintas periode untuk penilaian cut-off.
 3. Identifikasi bukti bank/kas secara eksplisit; bila tidak ada dalam arsip, catat sebagai gap, bukan menyimpulkan sudah dibayar.
 4. Setelah register SPT diverifikasi lengkap terhadap halaman PDF, lanjutkan rekonsiliasi SPT dengan faktur pajak/invoice. Jangan menyatakan pajak lunas tanpa NTPN/bukti setor.
+
+
+## 7. Pemeriksaan lanjutan workbook Bakrie — catatan cut-off
+
+Pemeriksaan lanjutan dilakukan pada salinan workbook lokal yang sama. Fokus tetap pada identifikasi risiko periode transaksi; rincian kuantitas tidak direkonstruksi sebagai tujuan tersendiri.
+
+Temuan tambahan:
+- Sheet `Data Total` dan sheet rincian mengandung tanggal penyerahan yang melintasi 2024, 2025, dan 2026. Karena itu tanggal PO tidak cukup untuk menentukan periode pengakuan transaksi.
+- Pada sheet `SOLAR PO1125148`, baris surat jalan `000092` tertulis tanggal **4 Desember 2026**, sementara PO bernomor `PO/1125/148` dan baris lain pada kelompok yang sama memuat tanggal November–Desember 2025. Ini adalah **anomali tanggal yang perlu dikonfirmasi dari dokumen primer**; tidak boleh otomatis dikoreksi menjadi 2025.
+- Pada sheet `SOLAR PO1125214`, terdapat beberapa tanggal penyerahan Januari 2026 yang terkait kelompok PO Desember 2025. Perlakuan periode dan nilai rupiahnya belum dapat diputuskan hanya dari workbook.
+- Pada sheet `GAS O2 CO2 PO1225223`, terdapat tanggal 23 dan 29 Desember 2025 serta 5 Januari 2026. Ini juga merupakan konteks lintas-periode yang perlu diuji terhadap invoice/faktur pajak dan ketentuan saat transaksi.
+- Workbook memuat label `LUNAS` dan `TERBAYAR`, tetapi tidak memuat bukti arus kas maupun nominal pembayaran yang dapat diverifikasi. Status tersebut tetap **bukan bukti pelunasan**.
+
+Tidak ada nominal rupiah baru yang dapat diekstrak dari workbook ini. Semua temuan di atas merupakan petunjuk cut-off/rujukan dokumen, bukan dasar menghitung pendapatan, biaya, atau pembayaran.
+
+## 8. Batas pemeriksaan dokumen moneter dan blocker akses
+
+Pemeriksaan lanjutan invoice/faktur pajak belum dapat dilaksanakan secara sahih dari file yang tersedia di lingkungan kerja saat ini. Konektor GitHub dapat mengembalikan metadata/path dan teks file, tetapi tidak menyediakan konten PDF/XLSX biner langsung ke alat ekstraksi lokal. Salinan lokal yang ditemukan saat pemeriksaan ini hanya mencakup 12 SPT dan workbook Bakrie.
+
+Konsekuensi:
+- Belum ada nilai invoice/faktur pajak Bakrie, SAMI, atau Korindo yang boleh dinyatakan telah diekstrak pada pembaruan ini.
+- Belum ada kesimpulan apakah arsip mengandung rekening koran, bukti transfer, kuitansi, atau NTPN selain yang telah teridentifikasi dari metadata.
+- Fase 0 dan fase 2–4 tetap terbuka.
+- Tidak digunakan OCR berbayar, layanan berbayar, atau metode yang menimbulkan biaya.
+
+Langkah teknis berikutnya adalah memperoleh salinan biner dokumen moneter dari sumber repo ke lingkungan pemeriksaan dengan cara yang tersedia dan tanpa biaya; setelah itu ekstraksi dilakukan per file, bukan berdasarkan nama file. Jika akses biner tetap tidak tersedia, blocker harus dicatat dan pekerjaan tidak boleh digantikan dengan perkiraan nominal.
