@@ -680,3 +680,18 @@ PO tambahan yang dibaca:
 Status invoice Bakrie yang telah diekstrak lokal menjadi 5 dari 8 PDF (3 invoice gas dan 2 invoice solar); 3 PDF invoice lain tetap belum terverifikasi/termasuk dokumen 2026 yang harus dipisahkan. Status PO Bakrie: beberapa PO tambahan telah dibaca, tetapi seluruh 14 PO belum lulus verifikasi visual dan matching. Hasil OCR adalah transkripsi bantu; angka/nomor yang ambigu harus diperiksa ke gambar asli. Tidak ada bukti pembayaran yang diperoleh dari dokumen PO/invoice ini.
 
 **Catatan koreksi integritas:** pembaruan ini hanya mencatat hasil yang dapat ditelusuri dari OCR lokal dan isi register. Angka tidak boleh dijumlahkan sebagai omzet atau total pembelian 2025 sebelum penetapan transaksi, masa pajak, dan penghilangan duplikasi selesai.
+
+
+### Rekonsiliasi aritmetika SPT September — 2026-12-28
+
+Ditemukan kecocokan aritmetika yang sangat presisi antara dua faktur pajak Bakrie yang ditandatangani 02-09-2025 dan SPT Masa September 2025:
+- Faktur Solar PO/0725/015: DPP Rp137.500.000; PPN Rp16.500.000.
+- Faktur CO2 PO/0725/154: DPP Rp28.955.208; PPN Rp3.474.625.
+- Jumlah kedua faktur: DPP Rp166.455.208; PPN Rp19.974.625.
+- SPT September mencatat DPP penyerahan Rp166.455.208 dan PPN keluaran Rp19.974.625.
+
+Nilai DPP dan PPN cocok tepat. Kedua baris faktur pada `BAKRIE_FAKTUR_PAJAK_REGISTER.csv` dan catatan September pada `SPT_REGISTER_2025.csv` diperbarui sebagai MATCH ARITMETIKA, bukan penetapan final masa pajak. Masih perlu verifikasi tanggal penyerahan/terutangnya PPN, validitas dan status faktur, bukti BPE SPT, serta status PO Solar PO/0725/015 yang salinan PO-nya bertanda DRAFT.
+
+Tidak ada kesimpulan bahwa PPN kurang bayar September Rp17.903.875 telah dibayar; SPT/register tetap berstatus TIDAK DIBUKTIKAN OLEH SPT. Kecocokan ini juga tidak membuktikan penerimaan kas.
+
+**Catatan integritas data:** ditemukan dan diperbaiki dua baris CSV antrean invoice Solar yang sebelumnya memiliki fragmen duplikat setelah kolom catatan. Kedua baris kini harus diperiksa kembali sebagai CSV valid sebelum analisis lanjutan.
