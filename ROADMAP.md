@@ -572,3 +572,15 @@ Pemeriksaan teks pada seluruh 12 PDF SPT lokal (dua halaman per file) mencari pe
 Dibuat `SPT_EVIDENCE_GAP_2025.csv` untuk mengendalikan permintaan bukti per masa. Setiap masa berstatus TERBUKA sampai BPE/tanda terima DJP diverifikasi. Untuk masa dengan PPN kurang bayar, NTPN/bukti setor juga harus dicocokkan. Untuk Januari–Februari, diperlukan riwayat BPE SPT normal awal dan pembetulan. Untuk Mei–September, diperlukan jejak kompensasi saldo Rp286.000.
 
 **Status:** angka SPT dan tanggal tercetak sudah diregister; tanggal penyampaian elektronik dan pembayaran pajak belum terbukti. Tidak ada kesimpulan keterlambatan atau pelunasan yang dibuat dari tanggal tanda tangan.
+
+
+### Pemeriksaan tambahan workbook Bakrie — hidden sheets, formula, dan format angka
+
+Salinan lokal workbook diperiksa ulang dengan memuat seluruh worksheet termasuk yang berstatus hidden, memeriksa kolom tersembunyi, formula, nilai numerik, dan format angka. Hasil struktural:
+- 16 worksheet: 4 visible dan 12 hidden.
+- Tidak ada kolom tersembunyi.
+- Ditemukan 47 formula; formula yang ditinjau mengolah jumlah/kuantitas PO dan surat jalan (misalnya SUM atas kolom kuantitas dan perbandingan jumlah), bukan nilai uang.
+- Nilai numerik yang terlihat pada sampel sel menggunakan format bilangan umum/kuantitas; tidak ditemukan kolom harga, DPP, PPN, total tagihan, atau nominal pembayaran.
+- Sheet `Sheet6` berisi status `TERBAYAR`, tetapi status ini tetap tidak disertai nilai atau bukti arus kas yang dapat diverifikasi.
+
+Kesimpulan terbatas: pemeriksaan hidden sheet dan formula tidak mengubah kesimpulan bahwa workbook ini bukan ledger nominal rupiah. Workbook tetap hanya indeks/konteks operasional. Tidak ada nominal baru yang dimasukkan ke rekonstruksi. Pemeriksaan ini dilakukan pada dua salinan lokal yang tersedia; keduanya memiliki ukuran sama, namun tidak dianggap menggantikan verifikasi ulang seluruh file sumber di GitHub.
