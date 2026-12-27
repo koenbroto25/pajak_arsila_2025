@@ -823,3 +823,41 @@ Catatan batas bukti:
 2. Sediakan BPE DJP untuk 12 masa, serta NTPN/bukti setor untuk masa yang memiliki PPN kurang bayar (terutama September Rp17.903.875, Oktober Rp29.568.000, Desember Rp2.178.000).
 3. Sediakan rekening koran atau bukti transfer pelanggan untuk mencocokkan penerimaan invoice; jangan menyamakan status LUNAS pada spreadsheet dengan pembayaran aktual.
 4. Setelah dokumen biner tersedia, lanjutkan ekstraksi nominal dan pencocokan tanggal penyerahan, invoice, faktur pajak, SPT, dan penerimaan kas.
+
+## Revisi rekonsiliasi Oktober 2025 berbasis seluruh referensi repo — 2026-12-28
+
+Koreksi atas catatan sebelumnya: dokumen sumber Oktober tidak boleh dinyatakan tidak ada di repo. Ketiga faktur pajak yang dirujuk pengguna memang tersimpan di BAKRIE_METAL_INDUTRIES/FAKTUR PAJAK/, dan indeks surat jalan Data Surat Jalan PT Bakrie Metal Industries.xlsx memuat referensi PO serta tanggal penyerahan yang relevan. Ketiga dokumen dan pasangan PO/invoice yang dapat diidentifikasi telah ditelusuri pada branch main.
+
+### Hasil pemeriksaan tiga faktur yang dirujuk
+
+| Dokumen | Nilai faktur (harga jual) | DPP | PPN | Tanggal/rujukan isi | Implikasi masa |
+|---|---:|---:|---:|---|---|
+| Faktur Gas PO/0925/078, NSFP 04002600015697442 | Rp22.770.000 | Rp20.872.500 | Rp2.504.700 | Uraian O2/CO2 PR250900063; ditandatangani elektronik 26-01-2026 | PO yang sama memiliki pengiriman 18, 23, 26 September, satu pengiriman parsial 01 Oktober, dan satu pengiriman 19 Desember 2025. Faktur keseluruhan tidak boleh dialokasikan penuh ke Oktober. |
+| Faktur Solar PO/0925/076, NSFP 04002600015685494 | Rp75.000.000 | Rp68.750.000 | Rp8.250.000 | Solar tahap 4; ditandatangani elektronik 26-01-2026 | Workbook mencatat lima pengiriman 08, 11, 15, 20, dan 26 September 2025; seluruh 5.000 L tercatat terkirim pada September, bukan Oktober. |
+| Faktur Solar PO/1125/148, NSFP 04002600016337953 | Rp120.000.000 | Rp110.000.000 | Rp13.200.000 | Solar tahap 5; PO bertanggal 27-11-2025; faktur ditandatangani 26-01-2026 | Workbook mencatat kiriman mulai 28 November 2025, dilanjutkan Desember. Satu baris surat jalan memuat tanggal anomali 04-12-2026. Bukan transaksi Oktober berdasarkan bukti yang tersedia. |
+
+### Pengiriman parsial PO/0925/078 pada 01 Oktober 2025
+
+Workbook surat jalan, sheet GAS O2 CO2 PO0925078, mencatat:
+- 18-09-2025: 10 O2 + 10 CO2.
+- 23-09-2025: 5 CO2.
+- 26-09-2025: 10 O2 + 10 CO2.
+- 01-10-2025: 10 O2 + 15 CO2, Surat Jalan No. 000083.
+- 19-12-2025: 10 O2.
+
+Jumlahnya cocok dengan total PO 40 O2 dan 40 CO2. Dengan demikian ada bukti penyerahan parsial pada Oktober, tetapi invoice/faktur pajak senilai Rp22.770.000 mencakup PO yang diserahterimakan lintas masa. Nilai khusus pengiriman 01 Oktober belum dialokasikan ke DPP/PPN karena belum ada breakdown nilai per surat jalan/tagihan parsial yang tervalidasi. Jangan menganggap seluruh DPP Rp20.872.500 dan PPN Rp2.504.700 sebagai Oktober.
+
+### Posisi terhadap SPT Oktober 2025
+
+SPT Oktober mencatat harga jual/penyerahan Rp268.800.000, DPP Rp246.400.000, dan PPN keluaran/kurang bayar Rp29.568.000. Satu pengiriman parsial PO/0925/078 pada 01 Oktober adalah kandidat yang perlu diuji, tetapi tidak cukup menjelaskan nilai SPT secara keseluruhan. PO/0925/076 seluruh pengiriman berada di September; PO/1125/148 mulai November. Jadi status Oktober berubah dari belum ada sumber menjadi ADA KANDIDAT PENYERAHAN PARSIAL; NOMINAL BULANAN MASIH BELUM DIREKONSILIASI. Belum ada dasar untuk menetapkan match atau mismatch final.
+
+Status tiga faktur bertanda tangan Januari 2026 juga tidak boleh ditentukan hanya dari tanggal tanda tangan. Penetapan masa harus memperhatikan tanggal penyerahan dan ketentuan saat terutang; dokumen harus dianalisis per pengiriman/termin dan status pelaporan faktur. Bukti BPE SPT Oktober dan NTPN/bukti setor Rp29.568.000 masih belum ditemukan di arsip SPT yang ditelaah.
+
+### Pembaruan register dan gerbang lanjutan
+
+- SPT_RECONCILIATION_GAPS_2025.csv diperbarui untuk mencatat pengiriman parsial 01-10-2025 serta batas alokasi nominal.
+- SOURCE_INVENTORY.csv diperbarui agar ketiga faktur dan pasangan PO/invoice yang diperiksa tidak lagi berstatus belum diperiksa isi; nomor faktur, nilai, referensi, dan konteks cutoff dicatat.
+- Workbook surat jalan tetap merupakan indeks bukti pengiriman, bukan ledger nominal atau bukti pembayaran. Label LUNAS/TERBAYAR pada workbook belum menggantikan rekening koran/bukti transfer.
+- Berikutnya: peroleh/inspeksi scan Surat Jalan 000083; cari breakdown harga/tagihan parsial PO/0925/078; identifikasi transaksi lain pembentuk DPP Oktober Rp246.400.000; periksa BPE dan NTPN/bukti setor; selesaikan anomali tanggal surat jalan No. 000092 pada PO/1125/148.
+
+Pekerjaan dilakukan dengan membaca main; tidak ada branch baru, deployment, OCR berbayar, atau biaya tambahan.
