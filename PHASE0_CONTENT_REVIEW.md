@@ -211,3 +211,22 @@ Pemeriksaan lokal lanjutan memuat seluruh 16 worksheet, termasuk 12 worksheet be
 Nilai numerik pada worksheet yang diperiksa merupakan nomor urut atau jumlah/kuantitas. Tidak ditemukan kolom harga, DPP, PPN, total tagihan, atau nominal pembayaran. Sheet `Sheet6` memuat label status `TERBAYAR`; label tersebut tidak disertai bukti arus kas atau nilai pembayaran yang dapat diverifikasi, sehingga tidak boleh dipakai untuk menyatakan pelunasan.
 
 **Kesimpulan:** pemeriksaan worksheet hidden dan formula tidak menghasilkan nominal rupiah. Workbook Bakrie tetap bukan ledger moneter dan hanya dapat dipakai sebagai indeks/konteks pendukung. Tidak ada angka transaksi yang ditambahkan berdasarkan workbook ini.
+
+
+## 17. Audit kerangka workbook rekonstruksi dan pemeriksaan ulang SPT
+
+File lokal `Kerangka_Rekonstruksi_Pajak_Arsila_2025.xlsx` diperiksa pada lima sheet: `Ringkasan`, `SPT Masa 2025`, `Matching Invoice`, `Temuan & Gap`, dan `Panduan & Sumber`.
+
+Temuan:
+- Sheet `SPT Masa 2025` masih berisi kerangka kosong dengan 12 baris bulan; kolom nomor bukti, tanggal lapor, tanggal bayar, nominal dibayar, dan NTPN belum terisi.
+- Sheet `Matching Invoice` menyediakan 500 baris kerja dan rumus selisih invoice-vs-bayar serta jeda invoice-ke-pembayaran, tetapi belum ada transaksi yang diekstrak. Rumus bukan bukti bahwa nilai invoice atau pembayaran sudah tersedia.
+- Sheet `Temuan & Gap` sudah mencatat isu lintas tahun, anomali tanggal, dokumen Korindo/SAMI yang belum dicocokkan, dan gap bukti bank/kas.
+- Workbook adalah template kerja, bukan hasil rekonstruksi yang telah selesai. Angka SPT yang sudah diverifikasi berada di `SPT_REGISTER_2025.csv`; register tersebut tetap menjadi sumber angka SPT yang dipakai sampai workbook diisi dan diverifikasi.
+
+Pemeriksaan ulang teks hasil ekstraksi lokal atas seluruh 12 PDF SPT juga memastikan kata yang muncul terkait "pembayaran" adalah judul bagian formulir `Pembayaran Kembali Pajak Masukan yang Tidak Dapat...`, bukan bukti setor. Tidak ditemukan nomor NTPN, kode billing, SSP, BPE, atau nomor tanda terima elektronik di dalam 12 PDF SPT yang diperiksa.
+
+### Pembaruan inventaris repo
+
+Tree GitHub pada HEAD `072b9b588dd1fe6bac2a9b2188471e60b6c37db7` diperiksa ulang secara rekursif dan tidak terpotong. Repo memuat dokumen moneter untuk tiga kelompok lawan transaksi: Bakrie Metal Industries, SAMI, dan Korindo. Kandidat transaksi 2025 yang sudah terdaftar di `MONETARY_DOCUMENT_QUEUE_2025.csv` tetap harus diekstrak dari isi biner; nama file saja belum cukup untuk menetapkan tanggal, nominal, atau masa pajak. Beberapa dokumen SAMI/Korindo 2026 dan dokumen 2024 tetap dipisahkan dari cakupan utama 2025 kecuali terbukti sebagai bukti lintas-periode.
+
+**Status:** pemeriksaan kerangka kerja dan teks SPT selesai; pemeriksaan isi invoice/faktur pajak/PO serta bukti kas-bank masih terblokir. Tidak ada angka transaksi moneter yang ditambahkan dari nama file atau template.
