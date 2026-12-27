@@ -740,3 +740,56 @@ Urutan kerja berikutnya:
 5. Setelah itu lanjutkan rekonsiliasi seluruh masa dan penyusunan workbook; Fase 5–7 belum siap.
 
 **Status fase:** Fase 0 tetap IN PROGRESS; Fase 1 register 12 SPT tersedia tetapi BPE/NTPN belum lengkap; Fase 2 parsial (Bakrie); Fase 3 parsial (PO/invoice Bakrie); Fase 4 BLOCKED oleh bukti bank/kas yang belum tersedia; Fase 5–7 NOT READY. Gerbang fase tidak dinyatakan lulus.
+
+
+---
+
+## Hasil pemeriksaan arsip SAMI dan Korindo — 2026-12-28
+
+Dua arsip yang sebelumnya diminta telah diterima dan diekstrak lokal:
+- ZIP SAMI: 10 file.
+- ZIP Korindo: 19 file.
+Dokumen 2026 dipisahkan dari transaksi 2025. Ekstraksi dilakukan lokal (pdftotext, OCR Tesseract, dan pembacaan XLSX); tidak memakai OCR berbayar. Surat jalan tidak dijadikan dasar nominal.
+
+### Rekonsiliasi Korindo — Desember 2025: MATCH ARITMETIKA
+Tiga bukti saling mendukung satu transaksi:
+- PO Korindo tanggal 17-12-2025, nomor/ref `1885-PO-KK-P503I-12-25`: subtotal Rp19.800.000; PPN Rp2.178.000; total Rp21.978.000.
+- Invoice Korindo `201/AMS/INV/0225`, tanggal 20-12-2025, ref sama: subtotal Rp19.800.000; PPN Rp2.178.000; total Rp21.978.000.
+- Faktur Pajak NSFP `04002500427185451`, tanggal 20-12-2025: harga jual Rp19.800.000; DPP Rp18.150.000; PPN Rp2.178.000.
+- SPT Desember 2025: DPP Rp18.150.000; PPN keluaran Rp2.178.000.
+
+Hasil: **MATCH ARITMETIKA TEPAT** pada DPP dan PPN untuk satu transaksi Korindo. Ini memperkuat rekonsiliasi nominal SPT Desember, tetapi tidak membuktikan BPE SPT atau pembayaran PPN. Nomor invoice mengandung kode `0225` walau tanggal invoice 20 Desember 2025; anomali penomoran dicatat dan tidak mengubah tanggal yang tercetak. Faktur pajak menyatakan telah dilaporkan/disetujui DJP; bukti BPE SPT dan NTPN/setor tetap perlu diperoleh.
+
+### Rekonsiliasi SAMI — Juni dan November 2025: SELISIH INDIKATIF
+**Juni 2025**
+- Invoice SAMI tanggal 05-06-2025, nomor terbaca OCR sebagai `051/AMS/INV/0625` (nomor perlu cek visual): subtotal Rp3.900.000; PPN Rp429.000; total Rp4.329.000.
+- PO SAMI `PO/0025/PMC0001/SAMI/05/2025`, tanggal 21-05-2025, menyebut 300 liter x Rp13.000. Baris hitung menghasilkan Rp3.900.000, tetapi subtotal cetak pada PO terbaca Rp3.000.000 sementara PPN Rp429.000 dan total Rp4.329.000. Anomali subtotal PO perlu verifikasi visual.
+- SPT Juni mencatat DPP dan PPN keluaran nol.
+- Status: **SELISIH INDIKATIF** Rp3.900.000 DPP/subtotal dan Rp429.000 PPN terhadap angka SPT, bukan selisih final sampai tanggal penyerahan, faktur pajak, kemungkinan pembatalan/koreksi, dan masa pelaporan diperiksa. Faktur pajak SAMI untuk invoice Juni belum ditemukan dalam ZIP yang diterima.
+
+**November 2025**
+- Invoice SAMI `051/AMS/INV/1125`, tanggal 05-11-2025, ref `PO/0142/PMC0001/SAMI/11/2025`: subtotal Rp7.800.000; PPN Rp858.000; total Rp8.658.000.
+- SPT November mencatat DPP dan PPN keluaran nol.
+- Status: **SELISIH INDIKATIF** Rp7.800.000 DPP/subtotal dan Rp858.000 PPN terhadap angka SPT. PO rujukan, faktur pajak, bukti penyerahan, dan kemungkinan pembatalan/koreksi belum tersedia di ZIP yang diterima. Jangan menyimpulkan kurang lapor sebelum dokumen lanjutan dan masa terutang diperiksa.
+
+### Oktober 2025
+Belum ditemukan dokumen SAMI/Korindo/Bakrie yang nominal dan tanggal penyerahannya dapat ditautkan secara andal ke SPT Oktober. DPP Rp246.400.000 dan PPN Rp29.568.000 tetap **BELUM DAPAT DIUJI**.
+
+### Perubahan register dan status fase
+`SPT_RECONCILIATION_GAPS_2025.csv` diperluas menjadi empat baris kendali (Juni, Oktober, November, Desember). Desember kini berstatus MATCH ARITMETIKA Korindo; Juni dan November berstatus SELISIH INDIKATIF SAMI; Oktober tetap terbuka. Angka tidak dijumlahkan sebagai total transaksi final dan tidak diperlakukan sebagai bukti pembayaran.
+
+- Fase 0 — IN PROGRESS: dua ZIP tambahan telah diinventarisasi dan dokumen moneter relevan 2025 diperiksa secara parsial; dokumen 2026 dipisahkan.
+- Fase 1 — IN PROGRESS: 12 SPT diregister; Juni/November memiliki indikasi transaksi yang belum tercermin pada SPT, Desember match aritmetika, Oktober belum diuji; BPE/NTPN tetap terbuka.
+- Fase 2 — IN PROGRESS: faktur Bakrie dan faktur Korindo Desember diekstrak; faktur SAMI Juni/November belum ditemukan.
+- Fase 3 — IN PROGRESS: PO/invoice SAMI dan Korindo sebagian diekstrak; anomali subtotal PO SAMI perlu verifikasi.
+- Fase 4 — BLOCKED: belum ada bukti bank/kas atau NTPN yang membuktikan pembayaran.
+- Fase 5–7 — NOT READY.
+
+### Gerbang berikutnya
+1. Verifikasi visual nomor invoice SAMI Juni dan anomali subtotal PO SAMI.
+2. Cari faktur pajak SAMI Juni dan November, PO November, serta bukti penyerahan/pembatalan/koreksi.
+3. Periksa transaksi lain yang mungkin terkait Oktober.
+4. Minta BPE DJP dan NTPN/bukti setor untuk masa yang memiliki kurang bayar.
+5. Lanjutkan pencocokan seluruh bulan dan baru susun laporan/workbook final setelah selisih diselesaikan.
+
+Catatan koreksi terhadap pembaruan sebelumnya: akses biner yang belum tersedia pada saat pemeriksaan GitHub kini tersedia melalui dua ZIP yang diunggah; karena itu hasil di atas menggantikan status “belum dapat memeriksa isi SAMI/Korindo” untuk dokumen yang tercantum dan benar-benar diperiksa. Tidak ada branch baru, deployment, atau biaya tambahan.
