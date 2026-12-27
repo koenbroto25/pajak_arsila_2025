@@ -171,3 +171,12 @@ Teks SPT Januari dan Februari 2025 berstatus PEMBETULAN menunjukkan:
 - Februari: Bagian III.E Rp9.942.838; Bagian III.F (SPT sebelumnya) Rp9.942.838; Bagian III.G Rp0.
 
 Jadi nilai kurang bayar pada III.E tidak boleh disebut sebagai tambahan pajak akibat pembetulan. Selisih pembetulan pada III.G adalah nol untuk kedua masa. Ini tidak membuktikan pembayaran atas kurang bayar tersebut; bukti setor/NTPN masih harus ditemukan. Kolom baru `ppn_selisih_akibat_pembetulan_spt_rp` ditambahkan ke register untuk memisahkan kedua konsep.
+
+
+## 13. Antrean pemeriksaan dokumen moneter 2025
+
+Berdasarkan 89 baris `SOURCE_INVENTORY.csv`, dibuat `MONETARY_DOCUMENT_QUEUE_2025.csv` dengan 41 kandidat: 14 faktur pajak, 12 invoice, dan 15 PO/pesanan. Kandidat meliputi dokumen yang nama filenya mengindikasikan 2025, lintas tahun, atau belum menyebut periode. Karena itu semua tanggal dan periode harus diverifikasi dari isi dokumen.
+
+Kolom nominal invoice, DPP, PPN, total tagihan, dan tanggal terverifikasi sengaja kosong. Status setiap baris adalah BELUM DIEKSTRAK. Tidak ada nominal yang disimpulkan dari nama file, dan PO tidak disamakan dengan invoice atau bukti pembayaran.
+
+Penyaringan metadata/path tidak menemukan nama file yang secara eksplisit menunjukkan rekening koran, bukti transfer, kuitansi, bukti bayar, NTPN, SSP, atau billing. Temuan ini terbatas pada metadata; belum membuktikan tidak adanya bukti pembayaran di dalam file lain. Pemeriksaan isi dokumen moneter masih terblokir oleh belum tersedianya file biner di lingkungan ekstraksi lokal.
