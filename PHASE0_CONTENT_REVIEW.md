@@ -180,3 +180,12 @@ Berdasarkan 89 baris `SOURCE_INVENTORY.csv`, dibuat `MONETARY_DOCUMENT_QUEUE_202
 Kolom nominal invoice, DPP, PPN, total tagihan, dan tanggal terverifikasi sengaja kosong. Status setiap baris adalah BELUM DIEKSTRAK. Tidak ada nominal yang disimpulkan dari nama file, dan PO tidak disamakan dengan invoice atau bukti pembayaran.
 
 Penyaringan metadata/path tidak menemukan nama file yang secara eksplisit menunjukkan rekening koran, bukti transfer, kuitansi, bukti bayar, NTPN, SSP, atau billing. Temuan ini terbatas pada metadata; belum membuktikan tidak adanya bukti pembayaran di dalam file lain. Pemeriksaan isi dokumen moneter masih terblokir oleh belum tersedianya file biner di lingkungan ekstraksi lokal.
+
+
+## 14. Pemeriksaan tanggal tanda tangan SPT dan jatuh tempo tercetak
+
+Halaman 2 dari seluruh 12 PDF diperiksa untuk tanggal tanda tangan dan baris jatuh tempo. Hasil ditambahkan ke `SPT_REGISTER_2025.csv` melalui tiga kolom: `tanggal_tanda_tangan_spt`, `jatuh_tempo_tercetak_spt`, dan `catatan_perbandingan_tanggal`.
+
+Untuk SPT NORMAL, tanggal tanda tangan yang tercetak sesudah jatuh tempo formulir pada Maret (49 hari), April (18), Juni (7), Juli (37), Agustus (7), September (53), Oktober (23), dan November (19). Mei dan Desember tercetak sebelum jatuh tempo masing-masing 12 hari. Januari dan Februari bertanda PEMBETULAN; perbandingan ini tidak digunakan untuk menilai keterlambatan SPT awal.
+
+**Peringatan:** tanggal tanda tangan dokumen tidak membuktikan tanggal SPT diterima DJP. Karena BPE/tanda terima elektronik belum tersedia dalam sumber yang diperiksa, temuan ini hanya indikator pemeriksaan lanjutan dan tidak boleh dipakai sebagai kesimpulan keterlambatan, sanksi, atau pembayaran.
