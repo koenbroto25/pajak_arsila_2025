@@ -793,3 +793,11 @@ Belum ditemukan dokumen SAMI/Korindo/Bakrie yang nominal dan tanggal penyerahann
 5. Lanjutkan pencocokan seluruh bulan dan baru susun laporan/workbook final setelah selisih diselesaikan.
 
 Catatan koreksi terhadap pembaruan sebelumnya: akses biner yang belum tersedia pada saat pemeriksaan GitHub kini tersedia melalui dua ZIP yang diunggah; karena itu hasil di atas menggantikan status “belum dapat memeriksa isi SAMI/Korindo” untuk dokumen yang tercantum dan benar-benar diperiksa. Tidak ada branch baru, deployment, atau biaya tambahan.
+
+
+## Koreksi hasil inspeksi visual SAMI — 2026-12-28
+- Invoice SAMI 5 Juni 2025: nomor pada gambar terbaca `051/AMS/INV/625`; subtotal Rp3.900.000, PPN Rp429.000, total Rp4.329.000.
+- PO SAMI `PO/0025/PMC0001/SAMI/05/2025` tanggal 21 Mei 2025 telah diperiksa visual. Baris 300 liter × Rp13.000 = Rp3.900.000; subtotal cetak juga Rp3.900.000; PPN Rp429.000; total Rp4.329.000. Pembacaan OCR sebelumnya Rp3.000.000 adalah salah. Hapus temuan anomali subtotal Rp900.000.
+- Dengan demikian, Juni tetap memiliki indikasi perbedaan terhadap SPT Juni (yang mencatat nihil), tetapi PO dan invoice SAMI secara aritmetika konsisten satu sama lain. Faktur pajak, tanggal penyerahan, BPE dan bukti pembayaran belum tersedia.
+- `SOURCE_INVENTORY.csv` menampilkan invoice/faktur SAMI 19 dan 22 Desember 2025 serta PO Desember yang ada di repo, tetapi file tersebut tidak termasuk ZIP SAMI yang diunggah. Statusnya tetap belum diperiksa; jangan menyatakan seluruh SAMI Desember sudah diekstrak.
+- Pencarian kode repo untuk faktur pajak SAMI Juni/November dan PO November belum menghasilkan kecocokan; ini bukan bukti bahwa dokumen tidak ada di luar arsip repo.
