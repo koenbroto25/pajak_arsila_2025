@@ -121,20 +121,27 @@ Urutan fase tidak boleh dilompati. Pekerjaan paralel diperbolehkan hanya jika de
 - [x] Buat `SOURCE_INVENTORY.csv` berisi 89 baris sumber dengan kategori awal, indikasi periode dari nama file, dan status pemeriksaan isi.
 - [x] Kelompokkan awal berdasarkan nama/path: SPT, invoice, faktur pajak, PO/pesanan, penawaran, identitas perpajakan, spreadsheet, dan dokumen lain.
 - [x] Tandai indikasi tahun dari nama file; penetapan periode final tetap menunggu pemeriksaan isi.
-- [ ] Periksa duplikasi isi/versi revisi, file sementara, dan keterbacaan dokumen satu per satu.
-- [ ] Validasi klasifikasi dan periode dari isi dokumen, bukan hanya nama file.
+- [x] Periksa isi dan keterbacaan 12 PDF SPT Masa 2025 (masing-masing 2 halaman) menggunakan ekstraksi teks lokal; catat status NORMAL/PEMBETULAN dan angka utama.
+- [x] Periksa struktur workbook `Data Surat Jalan PT Bakrie Metal Industries.xlsx` (16 sheet); tidak ditemukan kolom nominal rupiah pada workbook.
+- [x] Temukan satu duplikasi biner persis: faktur pajak SAMI 18 Februari 2026 pada dua path dengan blob SHA sama.
+- [ ] Periksa keterbacaan dan isi seluruh dokumen moneter lain (invoice, faktur pajak, PO, penawaran, dan lainnya).
+- [ ] Periksa duplikasi konten/versi revisi dan file sementara pada seluruh arsip.
+- [ ] Validasi klasifikasi dan periode seluruh dokumen dari isi dokumen, bukan hanya nama file.
+- [ ] Identifikasi secara menyeluruh bukti pembayaran bank/kas dan bukti setor pajak.
 
 **Output wajib**
-- `SOURCE_INVENTORY.csv` — dibuat, 89 baris sumber metadata.
-- Daftar file yang dapat dibaca/tidak dapat dibaca — belum selesai; harus diverifikasi pada pemeriksaan isi.
-- Snapshot tree SHA: `d4c34654ed1cd403dded4a0b34ac17ac16a7bd6e`; inventarisasi 2026-12-27.
+- `SOURCE_INVENTORY.csv` — inventaris metadata dan status pemeriksaan parsial; 12 SPT + 1 workbook diperiksa, 1 file duplikat ditandai.
+- `PHASE0_CONTENT_REVIEW.md` — temuan isi, batasan, dan pekerjaan tersisa.
+- `SPT_REGISTER_2025.csv` — ekstraksi awal angka utama 12 SPT; bukan bukti pembayaran.
+- Snapshot repository setelah output Fase 0: 92 blob (70 PDF, 14 XLSX, 2 TXT, 1 DOCX, 1 JPEG, 2 MD, 2 CSV) pada HEAD `598af6274f17faade3a0805f660b83856ea6d687`. Dua file tambahan adalah output kerja, bukan dokumen sumber eksternal.
 
 **Gerbang lulus**
-- Seluruh file di `main` tercatat atau setiap pengecualian dijelaskan. **TERPENUHI untuk metadata Git tree.**
-- Tidak ada klaim bahwa dokumen tertentu tersedia jika belum diverifikasi. **TERPENUHI pada inventaris metadata; isi dokumen belum diverifikasi.**
-- Keterbacaan, duplikasi konten, dan klasifikasi periode telah diperiksa. **BELUM TERPENUHI.**
+- Seluruh file sumber di `main` tercatat atau setiap pengecualian dijelaskan. **TERPENUHI untuk metadata snapshot; status inventaris isi masih parsial.**
+- Tidak ada klaim bahwa dokumen tertentu tersedia jika belum diverifikasi. **TERPENUHI.**
+- Keterbacaan, duplikasi konten, dan klasifikasi periode seluruh arsip telah diperiksa. **BELUM TERPENUHI.**
+- Bukti pembayaran bank/kas telah diidentifikasi atau gap-nya dibuktikan. **BELUM TERPENUHI.**
 
-**Status aktual (2026-12-27):** IN PROGRESS. Inventaris metadata 89 blob selesai dan `SOURCE_INVENTORY.csv` dibuat. Pemeriksaan isi/keterbacaan, duplikasi konten, klasifikasi periode final, dan pencarian bukti pembayaran/bank belum selesai.
+**Status aktual (2026-12-27): IN PROGRESS.** Pemeriksaan isi lokal mencakup 12 SPT dan 1 workbook Bakrie. Seluruh 12 SPT dapat dibaca; Januari dan Februari bertanda PEMBETULAN. Satu pasangan file identik secara biner ditemukan. Pemeriksaan isi 76 dokumen sumber lainnya, validasi periode menyeluruh, dan identifikasi bukti pembayaran masih terbuka.
 
 ### FASE 1 — Ekstraksi SPT Masa 2025
 
@@ -159,7 +166,7 @@ Urutan fase tidak boleh dilompati. Pekerjaan paralel diperbolehkan hanya jika de
 - Setiap nominal memiliki halaman sumber.
 - Angka kurang/lebih bayar tidak diberi status lunas tanpa bukti pembayaran.
 
-**Status awal:** IN PROGRESS — 12 file telah teridentifikasi; ekstraksi dan verifikasi seluruh field belum dinyatakan selesai.
+**Status aktual (2026-12-27): IN PROGRESS.** Semua 12 PDF berhasil dibaca dan ringkasan angka utama diekstrak ke `SPT_REGISTER_2025.csv`. Januari dan Februari bertanda PEMBETULAN; bulan lainnya NORMAL. Ekstraksi ini belum dianggap final: seluruh field lanjutan, visual verifikasi angka yang ambigu, bukti penerimaan pelaporan, dan rekonsiliasi kompensasi masih harus dituntaskan. SPT tidak membuktikan pembayaran.
 
 ### FASE 2 — Ekstraksi transaksi penjualan dan pendapatan
 
@@ -491,7 +498,7 @@ Fase 2 dan 3 dapat berjalan paralel setelah inventaris sumber dikunci. Fase 4 da
 
 | Tanggal | Perubahan | Alasan | Disetujui oleh |
 |---|---|---|---|
-| 2026-12-27 | Membuat roadmap kendali awal; menetapkan fokus nominal rupiah, bukti transaksi, SPT, rekonsiliasi, dan larangan mengarang data | Menjaga pekerjaan terarah dan dapat diaudit | Arahan pemilik proyek |
+| 2026-12-27 | Membuat roadmap kendali awal; menetapkan fokus nominal rupiah, bukti transaksi, SPT, rekonsiliasi, dan larangan mengarang data | Menjaga pekerjaan terarah dan dapat diaudit | Arahan pemilik proyek |\n| 2026-12-27 | Menambahkan pemeriksaan isi parsial untuk 12 SPT dan 1 workbook Bakrie; menandai duplikasi biner; membuat register SPT dan laporan Fase 0 | Mengganti inventaris nama-file dengan temuan berbasis isi dan mencatat blocker secara eksplisit | Arahan pemilik proyek |
 
 ---
 
