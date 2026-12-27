@@ -554,3 +554,12 @@ Kolom nominal invoice, DPP, PPN, total tagihan, dan tanggal dokumen terverifikas
 Penyaringan nama/path inventaris tidak menemukan kandidat yang secara eksplisit bernama rekening koran, bukti transfer, kuitansi, bukti bayar, NTPN, SSP, atau billing. Ini hanya temuan pada metadata/nama file, bukan bukti bahwa seluruh isi arsip tidak memiliki bukti pembayaran. Status pembayaran tetap BELUM TERBUKTI sampai dokumen primer diperiksa.
 
 **Status:** Fase 0 tetap IN PROGRESS; Fase 2–4 belum dapat diselesaikan karena file moneter biner belum tersedia di lingkungan ekstraksi. Antrean ini adalah alat kendali pemeriksaan, bukan register nominal yang sudah diverifikasi.
+
+
+### Pembaruan 2026-12-27 — tanggal tanda tangan dan jatuh tempo SPT
+
+Pemeriksaan ulang halaman 2 pada seluruh 12 PDF SPT menemukan tanggal tanda tangan elektronik/lokasi dan tanggal jatuh tempo yang tercetak pada formulir. Kolom `tanggal_tanda_tangan_spt`, `jatuh_tempo_tercetak_spt`, dan `catatan_perbandingan_tanggal` ditambahkan ke `SPT_REGISTER_2025.csv`.
+
+Untuk SPT berstatus NORMAL, tanggal tanda tangan yang tercetak berada setelah tanggal jatuh tempo pada formulir untuk Maret (49 hari), April (18), Juni (7), Juli (37), Agustus (7), September (53), Oktober (23), dan November (19). Mei ditandatangani 12 hari sebelum jatuh tempo; Desember 12 hari sebelum jatuh tempo. Januari dan Februari berstatus PEMBETULAN sehingga perbandingan dengan jatuh tempo SPT awal tidak digunakan untuk menyimpulkan keterlambatan.
+
+**Batas interpretasi:** tanggal tanda tangan pada PDF bukan dengan sendirinya bukti tanggal penerimaan/penyampaian elektronik. Catatan setelah jatuh tempo adalah indikator untuk ditelusuri, bukan kesimpulan pelanggaran atau dasar menghitung sanksi. Diperlukan Bukti Penerimaan Elektronik (BPE)/tanda terima DJP untuk memverifikasi tanggal penyampaian sebenarnya. Ini juga bukan bukti pembayaran PPN.
