@@ -801,3 +801,25 @@ Catatan koreksi terhadap pembaruan sebelumnya: akses biner yang belum tersedia p
 - Dengan demikian, Juni tetap memiliki indikasi perbedaan terhadap SPT Juni (yang mencatat nihil), tetapi PO dan invoice SAMI secara aritmetika konsisten satu sama lain. Faktur pajak, tanggal penyerahan, BPE dan bukti pembayaran belum tersedia.
 - `SOURCE_INVENTORY.csv` menampilkan invoice/faktur SAMI 19 dan 22 Desember 2025 serta PO Desember yang ada di repo, tetapi file tersebut tidak termasuk ZIP SAMI yang diunggah. Statusnya tetap belum diperiksa; jangan menyatakan seluruh SAMI Desember sudah diekstrak.
 - Pencarian kode repo untuk faktur pajak SAMI Juni/November dan PO November belum menghasilkan kecocokan; ini bukan bukti bahwa dokumen tidak ada di luar arsip repo.
+
+
+## Audit integritas register dan bukti pembayaran — 2026-12-28
+
+Pemeriksaan ulang file di GitHub `main` setelah koreksi visual SAMI:
+- `MONETARY_DOCUMENT_QUEUE_2025.csv`: 43 baris data, 11 kolom; seluruh baris memiliki jumlah kolom konsisten.
+- `SPT_RECONCILIATION_GAPS_2025.csv`: 4 baris kendali (Juni, Oktober, November, Desember), 9 kolom; struktur konsisten.
+- `BAKRIE_FAKTUR_PAJAK_REGISTER.csv`: 12 baris data, 11 kolom; struktur konsisten.
+- `SOURCE_INVENTORY.csv`: 89 baris data, 8 kolom; struktur konsisten.
+- `SPT_EVIDENCE_GAP_2025.csv`: 12 masa, seluruhnya masih berstatus TERBUKA; BPE tidak ditemukan pada PDF SPT yang diperiksa dan NTPN/bukti setor juga tidak ditemukan pada PDF tersebut.
+
+Catatan batas bukti:
+- Pemeriksaan struktur CSV bukan validasi keaslian dokumen sumber atau bukti transaksi.
+- Pencarian teks repository untuk invoice/faktur SAMI 19/22 Desember dan PO SAMI Desember tidak memberikan isi yang dapat diekstrak. File biner tercatat di inventaris, tetapi konektor file yang tersedia pada sesi ini tidak mengembalikan isi biner XLSX/PDF/JPEG untuk diperiksa. Jangan mengisi nominal berdasarkan nama file atau ukuran/metadata.
+- Pencarian repo atas BPE, NTPN, bukti setor, dan rekening koran tidak menemukan dokumen yang dapat dipakai. Ini hanya berarti belum ditemukan melalui pencarian repository; bukan bukti bahwa dokumen tidak ada pada arsip lain.
+- Status Juni dan November tetap selisih indikatif; Desember Korindo tetap match aritmetika; Oktober tetap belum dapat diuji. Tidak ada kesimpulan final tentang kepatuhan, keterlambatan, atau pembayaran.
+
+### Gerbang kerja berikutnya
+1. Sediakan salinan biner yang dapat dibaca lokal untuk lima dokumen SAMI Desember (dua invoice, dua faktur pajak, satu PO) dan dokumen SAMI November yang belum tersedia.
+2. Sediakan BPE DJP untuk 12 masa, serta NTPN/bukti setor untuk masa yang memiliki PPN kurang bayar (terutama September Rp17.903.875, Oktober Rp29.568.000, Desember Rp2.178.000).
+3. Sediakan rekening koran atau bukti transfer pelanggan untuk mencocokkan penerimaan invoice; jangan menyamakan status LUNAS pada spreadsheet dengan pembayaran aktual.
+4. Setelah dokumen biner tersedia, lanjutkan ekstraksi nominal dan pencocokan tanggal penyerahan, invoice, faktur pajak, SPT, dan penerimaan kas.
